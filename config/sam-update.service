@@ -1,0 +1,20 @@
+[Unit]
+Description=S.A.M. – angefordertes Update installieren
+Documentation=file:///opt/sam/README.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+# Läuft als root, weil nur root das Programm ersetzen darf. Aus der Anforderung des Dienstes wird nur die
+# Versionsnummer verwendet. Quelle ist das Repository aus den Einstellungen der Oberfläche (Update.Repository, Standard
+# Wolken-Group/SAM); BIBLIOTHEK_UPDATE_REPO in der Umgebungsdatei legt es fest (dann in der Oberfläche gesperrt).
+# Installiert wird das Debian-Paket mit apt-get, ohne dpkg das ZIP-Paket mit install.sh (SAM_UPDATE_METHOD).
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/sam/sam.env
+Environment=HOME=/root
+Environment=SAM_ROOT=/opt/sam
+Environment=SAM_UPDATE_REQUEST_DIR=/var/lib/sam/update
+ExecStart=/opt/sam/bin/sam run-update
+TimeoutStartSec=3600

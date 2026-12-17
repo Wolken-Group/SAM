@@ -1,0 +1,20 @@
+#!/bin/sh
+# Paket sam: vor dem Entfernen den Dienst anhalten. Bei einer Aktualisierung läuft der Dienst weiter, bis das neue
+# Paket eingerichtet ist (das Programm wird über eine neue Datei ersetzt; den Neustart macht postinst).
+set -e
+
+case "$1" in
+  remove|deconfigure)
+    if [ -d /run/systemd/system ]; then
+      # sam-update.service bleibt unberührt: Beim Rückfall des Updaters läuft dieses Skript in genau diesem Dienst.
+      systemctl disable --now sam.service sam-update.path >/dev/null 2>&1 || true
+    fi
+    ;;
+  upgrade|failed-upgrade)
+    ;;
+  *)
+    echo "prerm: unbekannter Aufruf '$1'" >&2
+    exit 1
+    ;;
+esac
+exit 0

@@ -1,0 +1,97 @@
+[package]
+name = "sam"
+version = "19.6.1"
+edition = "2021"
+description = "S.A.M. – Schul-Ausleih- und Medienverwaltung (Rust-Portierung von Bibliothek 19.2.0)"
+license = "UNLICENSED"
+publish = false
+default-run = "sam"
+
+[lib]
+name = "sam"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sam"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+futures-util = "0.3"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "server", "http1"] }
+http-body-util = "0.1"
+http = "1"
+bytes = "1"
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-uuid-1", "with-serde_json-1"] }
+postgres-types = { version = "0.2", features = ["with-chrono-0_4", "with-uuid-1", "with-serde_json-1"] }
+postgres-protocol = "0.6"
+deadpool-postgres = "0.14"
+tokio-postgres-rustls = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-native-certs = "0.8"
+webpki-roots = "0.26"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1"
+uuid = { version = "1", features = ["v4"] }
+rand = "0.8"
+base64 = "0.22"
+hex = "0.4"
+sha2 = "0.10"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+subtle = "2"
+ipnet = "2"
+percent-encoding = "2"
+url = "2"
+form_urlencoded = "1"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+parking_lot = "0.12"
+once_cell = "1"
+indexmap = "2"
+ldap3 = { version = "0.12", default-features = false, features = ["tls-rustls-ring"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "deflate", "brotli"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+flate2 = "1"
+hostname = "0.4"
+roxmltree = "0.20"
+fallible-iterator = "0.2"
+encoding_rs = "0.8"
+socket2 = "0.5"
+unicode-normalization = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+# O_NOFOLLOW beim Lesen der Update-Anforderung (src/update/run.rs)
+libc = "0.2"
+
+[dev-dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "cookies", "json"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev]
+debug = 1
+
+# Kennwort-Hashes (PBKDF2 mit 600 000 Runden) dauern unoptimiert mehrere Sekunden je Anmeldung – das bremst die Integrationstests.
+# Die rechenintensiven Kisten werden deshalb auch im Entwicklungsprofil optimiert; das Release-Profil ist davon unberührt.
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.hmac]
+opt-level = 3
+[profile.dev.package.pbkdf2]
+opt-level = 3
+[profile.dev.package.digest]
+opt-level = 3
+[profile.dev.package.block-buffer]
+opt-level = 3
+[profile.dev.package.generic-array]
+opt-level = 3

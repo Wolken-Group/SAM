@@ -1,0 +1,20 @@
+#!/bin/sh
+# Paket sam: nach dem Entpacken einrichten bzw. aktualisieren.
+# Die Arbeit macht /opt/sam/install.sh im Paketbetrieb: Bei einer vorhandenen Installation (auch einer früheren mit
+# install.sh aus dem ZIP-Paket) ergänzt es Datenbankschema und Dienst und startet neu; sonst richtet es alles ein
+# (Datenbank, Umgebungsdatei, nginx/TLS, Dienst). Das Einrichtungskonto zeigt danach "sudo sam-setup" – nicht dieser
+# Lauf, dessen Ausgabe apt in /var/log/apt/term.log mitschreibt.
+set -e
+
+case "$1" in
+  configure)
+    bash /opt/sam/install.sh --package --auto
+    ;;
+  abort-upgrade|abort-remove|abort-deconfigure|triggered)
+    ;;
+  *)
+    echo "postinst: unbekannter Aufruf '$1'" >&2
+    exit 1
+    ;;
+esac
+exit 0

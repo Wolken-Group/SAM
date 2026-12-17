@@ -1,0 +1,38 @@
+# Build-Ausgaben
+/target/
+/out/
+/dist/
+**/*.rs.bk
+
+# Pakete und Archive (entstehen beim Ausliefern, gehören nicht ins Repository)
+*.zip
+*.tar.gz
+*.exe
+*.pdb
+
+# Laufzeitdaten und Zugangsdaten – niemals einchecken
+/settings.json
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+*.log
+*.pid
+*.dump
+*.sql.gz
+/backup/
+/backups/
+/uploads/
+/data/
+/pgdata/
+
+# Editor und Betriebssystem
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

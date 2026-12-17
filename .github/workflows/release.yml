@@ -1,0 +1,236 @@
+name: Release
+
+# Erzeugt die Installationspakete für Linux und Windows:
+#   sam_<Version>_amd64.deb            Debian-Paket: Installation (sudo apt install ./…deb) und Updates unter Debian/Ubuntu;
+#                                      die Update-Funktion unter Schulträger → Updates installiert es mit apt-get (ab 19.6)
+#   sam-<Version>-linux-x86_64.zip     ZIP-Paket mit install.sh: für Installationen bis 19.5 (ihr Updater kennt nur dieses
+#                                      Paket – es muss deshalb weiter in jedem Release liegen) und für Linux ohne dpkg
+#   sam-<Version>-windows-x86_64.zip   Windows
+# Zu jedem Paket gehört die Prüfsummendatei <Paket>.sha256.
+#
+# Auslösen:
+#   1. Automatisch bei jedem Push auf main, sobald alle Prüfungen in ci.yml grün sind (Job "release" dort, Aufruf mit auto: true).
+#      Ist die Nummer in VERSION noch nicht veröffentlicht, erscheint genau diese Version (mit dem Abschnitt aus CHANGELOG.md).
+#      Sonst wird die nächste Patch-Version vergeben: 19.5.0 → 19.5.1 → 19.5.2 … Diese Nummer wird nur im Arbeitsordner des
+#      Laufs gesetzt (VERSION, Cargo.toml, Cargo.lock; tools/stamp-version.sh) und nicht ins Repository zurückgeschrieben;
+#      die Datei COMMIT im Paket nennt den genauen Stand. Eine neue Haupt- oder Nebenversion entsteht, indem VERSION erhöht wird.
+#   2. Von Hand: Tag "v<Inhalt von VERSION>" pushen, oder unter Actions → Release → "Run workflow".
+# Gibt es das Release schon, werden nur fehlende Pakete ergänzt; veröffentlichte Pakete bleiben unverändert.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      auto:
+        description: "Nächste freie Patch-Version vergeben, wenn die Nummer in VERSION schon veröffentlicht ist"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    name: Version festlegen
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      stamp: ${{ steps.v.outputs.stamp }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version bestimmen
+        id: v
+        env:
+          AUTO: ${{ inputs.auto && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          base="$(tr -d '[:space:]' < VERSION)"
+          version="$base"; stamp=false; release=true
+          tag_exists() { git ls-remote --exit-code --tags --refs origin "refs/tags/v$1" >/dev/null 2>&1; }
+
+          if [[ "$AUTO" == "true" ]] && tag_exists "$base"; then
+            if [[ "$base" =~ ^([0-9]+)\.([0-9]+)\.[0-9]+$ ]]; then
+              major="${BASH_REMATCH[1]}"; minor="${BASH_REMATCH[2]}"
+              # höchste Patch-Nummer unter den vorhandenen Tags v<major>.<minor>.<patch>, dann eins weiter
+              last="$(git ls-remote --tags --refs origin "refs/tags/v${major}.${minor}.*" \
+                | sed 's|.*refs/tags/v||' | grep -E "^${major}\.${minor}\.[0-9]+$" | sed 's/.*\.//' | sort -n | tail -n 1)"
+              [[ -n "$last" ]] || { echo "::error::Keine Patch-Nummer zu ${major}.${minor} gefunden."; exit 1; }
+              version="${major}.${minor}.$((last + 1))"
+              stamp=true
+            else
+              release=false
+              echo "::notice::VERSION ($base) ist eine Vorabversion und schon veröffentlicht: Es wird nicht automatisch hochgezählt, kein neues Release."
+            fi
+          fi
+
+          { echo "version=$version"; echo "stamp=$stamp"; echo "release=$release"; } >> "$GITHUB_OUTPUT"
+          echo "Version: $version (VERSION im Repository: $base, im Lauf gesetzt: $stamp, Release: $release)"
+
+  linux:
+    name: Paket Linux
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    # Das Programm wird gegen die glibc des Runners gelinkt und muss auf dem Zielsystem laut install.sh starten
+    # (Ubuntu 24.04, glibc 2.39). Deshalb ist der Runner bewusst auf ubuntu-24.04 festgelegt und nicht ubuntu-latest:
+    # ein neueres Image hätte eine neuere glibc. Das prüft der Schritt "glibc-Bedarf prüfen".
+    runs-on: ubuntu-24.04
+    env:
+      MAX_GLIBC: "2.39"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versionsnummer setzen (automatisches Release)
+        if: needs.version.outputs.stamp == 'true'
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: bash tools/stamp-version.sh "$VERSION"
+
+      - name: Version prüfen
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          grep -qx "version = \"$version\"" Cargo.toml || { echo "::error::Cargo.toml und VERSION ($version) passen nicht zusammen."; exit 1; }
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Der Tag $GITHUB_REF_NAME passt nicht zu VERSION ($version)."; exit 1
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      # Ein Paket von einem Runner mit neuerer glibc würde auf dem Zielsystem nicht starten
+      # ("version `GLIBC_2.xx' not found"). Lieber hier abbrechen, als so ein Paket zu veröffentlichen.
+      - name: glibc-Bedarf prüfen
+        run: |
+          set -euo pipefail
+          need="$(objdump -T target/release/sam | { grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' || true; } | sed 's/GLIBC_//' | sort -V | tail -n 1)"
+          echo "sam braucht glibc ${need:-keine (statisch gelinkt)}, das Zielsystem hat $MAX_GLIBC."
+          if [ -n "$need" ] && [ "$(printf '%s\n%s\n' "$need" "$MAX_GLIBC" | sort -V | tail -n 1)" != "$MAX_GLIBC" ]; then
+            echo "::error::Das Programm braucht glibc $need, das Zielsystem hat nur $MAX_GLIBC. Auf einem Runner mit älterer glibc bauen."
+            exit 1
+          fi
+
+      - name: Paket
+        run: tools/package.sh
+
+      # Debian-Paket aus demselben Programm (tools/package-deb.sh braucht nur tar, gzip und ar – kein dpkg auf dem Runner)
+      - name: Debian-Paket
+        env:
+          # optional: Repository-Variable DEB_MAINTAINER ("Name <Adresse>") für das Feld Maintainer
+          SAM_DEB_MAINTAINER: ${{ vars.DEB_MAINTAINER }}
+        run: tools/package-deb.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*
+          if-no-files-found: error
+
+  windows:
+    name: Paket Windows
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: windows-latest
+    env:
+      # C-Laufzeit einbinden: sam.exe braucht dann kein installiertes Visual-C++-Paket
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versionsnummer setzen (automatisches Release)
+        if: needs.version.outputs.stamp == 'true'
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: bash tools/stamp-version.sh "$VERSION"
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Paket
+        shell: pwsh
+        run: ./tools/package.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Release anlegen
+    needs: [version, linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # alle Tags und der Verlauf für die Beschreibung
+
+      # Nur die beiden Artefakte dieses Workflows holen, jedes mit Namen. Ohne Namen lädt die Aktion ALLE Artefakte des
+      # Laufs – beim Aufruf aus ci.yml also auch "deb-test" mit den Prüfpaketen aus dem Debug-Programm. Eines davon heißt
+      # wie das Paket des Releases; in 19.6.0 lag deshalb ein Paket mit angehängten Resten des Prüfpakets (Prüfsumme
+      # falsch) und zusätzlich das Prüfpaket der nächsten Version im Release.
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: dist
+
+      # Vor dem Veröffentlichen: genau die drei Pakete dieser Version, jedes mit Prüfsummendatei, sonst nichts – und jede
+      # Prüfsumme stimmt. Der Updater lehnt ein Paket mit falscher Prüfsumme ab; so ein Release darf gar nicht erst entstehen.
+      - name: Pakete prüfen
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: tools/check-release-files.sh dist "$VERSION"
+
+      - name: Release anlegen oder ergänzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          version="$VERSION"
+          # Beschreibung: der Abschnitt "## <Version> …" aus CHANGELOG.md (wird in der Oberfläche angezeigt)
+          awk -v v="$version" '/^## /{on = ($2 == v)} on' CHANGELOG.md > notes.md
+          if [[ ! -s notes.md ]]; then
+            # Automatisch vergebene Version ohne eigenen Abschnitt: die Änderungen seit dem vorigen Release
+            prev="$(git tag -l 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -vxF "v$version" | head -n 1 || true)"
+            {
+              echo "Automatisches Release aus Commit ${GITHUB_SHA::7}."
+              if [[ -n "$prev" ]]; then
+                echo
+                echo "### Änderungen seit $prev"
+                git log --no-merges -n 100 --pretty='* %s (%h)' "$prev..$GITHUB_SHA"
+              fi
+            } > notes.md
+          fi
+          flags=()
+          if [[ "$version" == *-* ]]; then flags+=(--prerelease); fi
+          if gh release view "v$version" >/dev/null 2>&1; then
+            present="$(gh release view "v$version" --json assets --jq '.assets[].name')"
+            for package in dist/*.zip dist/*.deb; do
+              [[ -f "$package" ]] || continue
+              name="$(basename "$package")"
+              if grep -qxF "$name" <<<"$present" && grep -qxF "$name.sha256" <<<"$present"; then
+                echo "Schon veröffentlicht, bleibt unverändert: $name"
+              else
+                gh release upload "v$version" "$package" "$package.sha256" --clobber
+              fi
+            done
+          else
+            gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "S.A.M. $version" --notes-file notes.md "${flags[@]}"
+          fi

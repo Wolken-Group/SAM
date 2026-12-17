@@ -1,0 +1,9 @@
+[Unit]
+Description=S.A.M. – auf Update-Anforderungen aus der Oberfläche warten
+
+[Path]
+PathExists=/var/lib/sam/update/request.json
+Unit=sam-update.service
+
+[Install]
+WantedBy=multi-user.target

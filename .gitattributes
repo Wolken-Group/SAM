@@ -1,0 +1,18 @@
+# Standard: Text mit LF, auch unter Windows
+* text=auto eol=lf
+
+# Das Frontend bleibt byteidentisch zu Bibliothek 19.2.0 – keine Zeilenenden-Umwandlung, keine Normalisierung
+/www/** -text
+
+# Windows-Skripte: CRLF (die .ps1-Dateien tragen eine UTF-8-Signatur, die erhalten bleibt)
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Linux-Skripte und Dienstdateien: immer LF
+*.sh text eol=lf
+/config/* text eol=lf
+/db/*.sql text eol=lf
+
+# Testdaten exakt so lassen, wie sie erzeugt wurden
+/tests/m8_expected.json -text

@@ -1,0 +1,10 @@
+#!/bin/sh
+# S.A.M.: Verwaltungsbefehl als Dienstbenutzer ausführen, z. B.  sudo sam-admin --self-test
+#   sudo sam-admin --new-setup-account      (nur bei einer Neuinstallation)   |   --renew-setup-account
+#   sudo sam-admin --rescue-mode --rescue-reason "DC ausgefallen"   |   --rescue-status   |   --rescue-end
+# systemd-run --pipe gibt die Ausgabe nur an das Terminal (nicht ins Journal): Einmalkennwörter landen in keinem Protokoll.
+if [ "$(id -u)" -ne 0 ]; then echo "Bitte mit sudo aufrufen: sudo sam-admin $*" >&2; exit 1; fi
+exec systemd-run --quiet --wait --pipe --collect \
+  -p User=sam -p EnvironmentFile=/etc/sam/sam.env \
+  -p Environment=HOME=/var/lib/sam -p Environment=SAM_ROOT=/opt/sam -p WorkingDirectory=/opt/sam \
+  /opt/sam/bin/sam "$@"

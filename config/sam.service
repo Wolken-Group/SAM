@@ -1,0 +1,69 @@
+[Unit]
+Description=S.A.M. – Bibliothek des Schulträgers
+Documentation=file:///opt/sam/README.md
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=sam
+Group=sam
+WorkingDirectory=/opt/sam
+# Enthält BIBLIOTHEK_DB_PASSWORD und BIBLIOTHEK_AD_PASSWORD (Rechte 0600, Eigentümer root)
+EnvironmentFile=/etc/sam/sam.env
+Environment=HOME=/var/lib/sam
+Environment=SAM_ROOT=/opt/sam
+ExecStart=/opt/sam/bin/sam
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+LimitNOFILE=8192
+
+# Schreibzugriff nur auf /var/lib/sam; Programm und Oberfläche unter /opt/sam sind schreibgeschützt
+StateDirectory=sam
+StateDirectoryMode=0750
+UMask=0077
+# Automatische Sicherungen (ab Version 12): Der Standard-Zielordner /var/lib/sam/backups liegt im
+# StateDirectory und ist beschreibbar (install.sh trägt ihn als Backup.DefaultPath in die Einstellungen ein).
+# Ein anderer Zielordner in der Oberfläche (z. B. ein eingehängtes Laufwerk) muss hier freigegeben werden,
+# sonst meldet "Pfad prüfen" einen Schreibschutz:
+#   sudo systemctl edit sam   ->   [Service]
+#                                  ReadWritePaths=/mnt/sicherung
+
+# Härtung. Das Programm ist nativ übersetzt (kein JIT), darum ist MemoryDenyWriteExecute jetzt möglich;
+# es gilt auch für pg_dump/pg_restore, die der Dienst für Sicherungen startet.
+NoNewPrivileges=yes
+MemoryDenyWriteExecute=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+# Nur die Systemaufrufe, die ein gewöhnlicher Dienst braucht – keine, die root-Rechte voraussetzen oder Grenzen verschieben
+# (mount, Kernel-Module, Uhr, ptrace, setuid, chown …). Abgelehnte Aufrufe schlagen mit EPERM fehl, statt den Dienst zu beenden.
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+# Aus dem beschreibbaren Datenordner und den temporären Ordnern lässt sich nichts starten: eine eingeschleuste Datei bleibt
+# eine Datei. (pg_dump/pg_restore liegen unter /usr; ein eigener Sicherungsordner ist davon nicht betroffen.)
+NoExecPaths=-/var/lib/sam -/tmp -/var/tmp -/dev/shm
+RemoveIPC=yes
+PrivateIPC=yes
+ProcSubset=pid
+
+[Install]
+WantedBy=multi-user.target

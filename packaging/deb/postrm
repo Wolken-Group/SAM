@@ -1,0 +1,71 @@
+#!/bin/sh
+# Paket sam: nach dem Entfernen aufräumen.
+#   remove: Dienst, Programm und Befehle sind weg; die nginx-Site wird abgeschaltet (die Datei bleibt), die tägliche
+#           Cron-Sicherung entfällt. Alle Daten und Einstellungen bleiben für eine spätere Installation erhalten.
+#   purge:  zusätzlich die Einstellungen des Pakets: /etc/sam (Umgebungsdatei mit den Kennwörtern), die nginx-Site
+#           und der Zustand des Updaters. Die Datenbank und die Daten bleiben auch dann erhalten – apt soll keine
+#           Bibliothek löschen. Alles löschen: vor dem Entfernen "sudo bash /opt/sam/uninstall.sh --purge".
+set -e
+
+# Rückfall des Updaters nach einer fehlgeschlagenen Umstellung auf das Paket: dpkg entfernt nur die Dateien des
+# Pakets; "sam run-update" spielt danach den aufgehobenen Stand zurück. Sonst nichts anfassen.
+if [ "${SAM_UPDATE_ROLLBACK:-}" = "1" ]; then
+  if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
+  exit 0
+fi
+
+reload_nginx() {
+  if [ -d /run/systemd/system ] && systemctl is-active --quiet nginx 2>/dev/null && nginx -t >/dev/null 2>&1; then
+    systemctl reload nginx >/dev/null 2>&1 || true
+  fi
+}
+
+case "$1" in
+  remove)
+    rm -f /etc/cron.daily/sam-backup /var/lib/sam-update/ready
+    if [ -L /etc/nginx/sites-enabled/sam ]; then
+      rm -f /etc/nginx/sites-enabled/sam
+      reload_nginx
+    fi
+    if [ -d /run/systemd/system ]; then
+      systemctl daemon-reload >/dev/null 2>&1 || true
+      systemctl reset-failed sam.service sam-update.service >/dev/null 2>&1 || true
+    fi
+    ;;
+  purge)
+    # Liegt unter /opt/sam (wieder) ein Programm, das nicht aus diesem Paket stammt – eine Installation mit install.sh
+    # aus dem ZIP-Paket –, gehören Einstellungen und nginx-Site zu ihr: nichts löschen.
+    if [ -x /opt/sam/bin/sam ]; then
+      echo "S.A.M.: Unter /opt/sam liegt eine Installation ohne Paket (install.sh) – ihre Einstellungen bleiben unberührt."
+      exit 0
+    fi
+    rm -f /etc/cron.daily/sam-backup
+    if [ -e /etc/nginx/sites-enabled/sam ] || [ -L /etc/nginx/sites-enabled/sam ] || [ -e /etc/nginx/sites-available/sam ]; then
+      rm -f /etc/nginx/sites-enabled/sam /etc/nginx/sites-available/sam
+      reload_nginx
+    fi
+    rm -rf /etc/sam
+    rm -rf /var/lib/sam-update/previous /var/lib/sam-update/work /var/lib/sam-update/packages
+    rm -f /var/lib/sam-update/ready /var/lib/sam-update/status.json /var/lib/sam-update/update.log
+    rmdir /var/lib/sam-update 2>/dev/null || true
+    rm -rf /etc/systemd/system/sam.service.d
+    # uninstall.sh --purge löscht anschließend auch die Daten und meldet das selbst
+    if [ "${SAM_UNINSTALL:-}" = "1" ]; then exit 0; fi
+    cat <<'TEXT'
+S.A.M.: Das Paket und seine Einstellungen (/etc/sam, nginx-Site) sind entfernt.
+  Erhalten geblieben sind die Datenbank "bibliothek" (samt Datenbankbenutzer), /var/lib/sam, /var/backups/sam,
+  die Sicherungen vor Updates (/var/lib/sam-update/backups), das Zertifikat /etc/nginx/tls/sam.* und der Benutzer sam.
+  Auch das löschen (unwiderruflich):
+    sudo -u postgres psql -c 'DROP DATABASE IF EXISTS bibliothek WITH (FORCE)' -c 'DROP ROLE IF EXISTS bibliothek'
+    sudo rm -rf /var/lib/sam /var/backups/sam /var/lib/sam-update /etc/nginx/tls/sam.crt /etc/nginx/tls/sam.key
+    sudo userdel sam
+TEXT
+    ;;
+  upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+    ;;
+  *)
+    echo "postrm: unbekannter Aufruf '$1'" >&2
+    exit 1
+    ;;
+esac
+exit 0

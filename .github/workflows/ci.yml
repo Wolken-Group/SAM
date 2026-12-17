@@ -1,0 +1,209 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # wöchentlich: neue Sicherheitsmeldungen zu den Abhängigkeiten fallen auch ohne Änderung am Programm auf (Job "audit")
+  schedule:
+    - cron: "17 4 * * 1"
+
+# Der Workflow liest nur den Quelltext; das Token bekommt keine Schreibrechte
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  audit:
+    name: Abhängigkeiten auf bekannte Sicherheitslücken prüfen (RustSec)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo-audit installieren
+        run: cargo install cargo-audit --locked
+      - name: Cargo.lock gegen die RustSec-Datenbank prüfen
+        run: cargo audit
+
+  linux:
+    name: Linux (build, clippy, test mit PostgreSQL 16)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Integrationstests: Verbindung wie beim Server (siehe tests/common/mod.rs)
+      BIBLIOTHEK_DB_HOST: 127.0.0.1
+      BIBLIOTHEK_DB_PORT: "5432"
+      BIBLIOTHEK_DB_USER: postgres
+      BIBLIOTHEK_DB_PASSWORD: test
+      BIBLIOTHEK_DB_SSLMODE: Disable
+    steps:
+      - uses: actions/checkout@v4
+
+      # m6_backup ruft pg_dump, pg_restore und psql auf. Sie müssen zur Hauptversion des Servers oben passen.
+      # Das Image der GitHub-Runner bringt sie meist schon mit. Fehlen sie oder passt die Version nicht,
+      # installiert der Schritt sie mit apt nach.
+      - name: PostgreSQL-16-Clientprogramme bereitstellen
+        run: |
+          set -euo pipefail
+          want=16
+          have() {
+            command -v pg_dump >/dev/null && command -v pg_restore >/dev/null && command -v psql >/dev/null &&
+              [ "$(pg_dump --version | sed -E 's/[^0-9]*([0-9]+).*/\1/')" = "$want" ]
+          }
+          if ! have; then
+            if command -v apt-get >/dev/null; then
+              sudo apt-get update && sudo apt-get install -y "postgresql-client-$want"
+            else
+              echo "::error::pg_dump, pg_restore und psql (Version $want) fehlen, und dieses System hat kein apt."
+              exit 1
+            fi
+          fi
+          have || { echo "::error::pg_dump, pg_restore und psql müssen in Version $want vorliegen."; exit 1; }
+          pg_dump --version
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Clippy
+        run: cargo clippy --locked --all-targets
+
+      - name: Tests
+        run: cargo test --locked
+
+      # Debian-Paket aus dem eben gebauten Programm (Entwicklungsprofil): Bau und Aufbau prüfen. Zusätzlich dasselbe Paket mit
+      # der nächsten Versionsnummer – damit prüft der Job "deb" Aktualisierung und Rückfall. Die Prüfung hier kommt ohne dpkg aus.
+      - name: Debian-Paket bauen und prüfen
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < VERSION)"
+          last="${version##*.}"
+          if [[ "$last" =~ ^[0-9]+$ ]]; then next="${version%.*}.$((last + 1))"; else next="$version.1"; fi
+          tools/package-deb.sh target/debug/sam dist
+          SAM_DEB_VERSION="$next" tools/package-deb.sh target/debug/sam dist
+          for deb in dist/sam_*.deb; do
+            (cd dist && sha256sum -c "$(basename "$deb").sha256")
+            [[ "$(ar t "$deb" | tr '\n' ' ')" == "debian-binary control.tar.gz data.tar.gz " ]] || { echo "::error::$deb: unerwarteter Aufbau"; exit 1; }
+            files="$(ar p "$deb" data.tar.gz | tar -tzf -)"
+            for f in ./opt/sam/bin/sam ./opt/sam/www/index.html ./opt/sam/db/schema.sql ./opt/sam/config/nginx-sam.conf ./opt/sam/install.sh ./opt/sam/uninstall.sh \
+                     ./opt/sam/VERSION ./opt/sam/COMMIT ./usr/lib/systemd/system/sam.service ./usr/lib/systemd/system/sam-update.service \
+                     ./usr/lib/systemd/system/sam-update.path ./usr/sbin/sam-admin ./usr/sbin/sam-setup; do
+              grep -qxF "$f" <<<"$files" || { echo "::error::Im Paket $deb fehlt $f"; exit 1; }
+            done
+            scripts="$(ar p "$deb" control.tar.gz | tar -tzf -)"
+            for f in ./control ./md5sums ./postinst ./prerm ./postrm; do
+              grep -qxF "$f" <<<"$scripts" || { echo "::error::Im Paket $deb fehlt $f (Steuerdateien)"; exit 1; }
+            done
+          done
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-test
+          path: dist/sam_*.deb
+          retention-days: 3
+          if-no-files-found: error
+
+  # Das Debian-Paket wirklich installieren (tools/test-deb.sh): Neuinstallation, sam-setup, Aktualisierung, Rückfall, Entfernen,
+  # erneute Installation, Löschen. Das Skript richtet PostgreSQL, nginx und S.A.M. ein und entfernt alles wieder – es braucht
+  # deshalb einen frischen Rechner mit Ubuntu 24.04 und systemd: den Wegwerf-Runner von GitHub.
+  deb:
+    name: Debian-Paket (Installation, Update, Deinstallation unter Ubuntu 24.04)
+    if: github.event_name != 'schedule'
+    needs: linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: deb-test
+          path: dist
+
+      - name: Paket installieren, aktualisieren und entfernen
+        run: |
+          set -euo pipefail
+          mapfile -t debs < <(ls dist/sam_*.deb | sort -V)
+          [[ ${#debs[@]} -eq 2 ]] || { echo "::error::Erwartet sind zwei Pakete, gefunden: ${debs[*]}"; exit 1; }
+          sudo tools/test-deb.sh "${debs[0]}" "${debs[1]}"
+
+      - name: Protokolle (bei Fehlschlag)
+        if: failure()
+        run: |
+          sudo journalctl -u sam -u sam-update -u postgresql -u nginx -n 200 --no-pager || true
+          sudo dpkg -s sam || true
+
+  windows:
+    name: Windows (Build, Paket)
+    if: github.event_name != 'schedule'
+    runs-on: windows-latest
+    env:
+      # wie im Release-Workflow
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --locked --release
+      - name: Unit-Tests (ohne Datenbank)
+        run: cargo test --locked --lib
+      - name: Windows-Paket bauen und prüfen
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./tools/package.ps1
+          $zip = (Get-Item dist/sam-*-windows-x86_64.zip).FullName
+          $want = (Get-Content "$zip.sha256").Split(' ')[0]
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $want) { throw 'Die Prüfsumme passt nicht.' }
+          Expand-Archive $zip -DestinationPath pruefen
+          foreach ($f in 'bin/sam.exe', 'www/index.html', 'db/schema.sql', 'config/sam.service', 'windows/Install-Bibliothek.ps1', 'Install-Windows.cmd', 'VERSION', 'COMMIT') {
+            if (-not (Test-Path "pruefen/$f")) { throw "Im Paket fehlt $f" }
+          }
+          ./pruefen/bin/sam.exe --version
+          if ($LASTEXITCODE -ne 0) { throw 'sam.exe startet nicht.' }
+      - name: Windows-Skripte auf Syntaxfehler prüfen
+        # Windows PowerShell 5.1, wie bei der Installation
+        shell: powershell
+        run: |
+          foreach ($f in Get-ChildItem pruefen/windows/*.ps1) {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $errors | ForEach-Object { Write-Host "$($f.Name): $_" }; exit 1 }
+          }
+
+  # Bei jedem Push auf main, wenn alle Prüfungen grün sind: Release mit den Paketen für Linux und Windows veröffentlichen.
+  # Die Versionsnummer vergibt release.yml (Beschreibung dort). Pull Requests und der wöchentliche Lauf lösen kein Release aus.
+  release:
+    name: Release veröffentlichen
+    needs: [audit, linux, windows, deb]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/release.yml
+    with:
+      auto: true
+    permissions:
+      contents: write # Tag und Release anlegen
+    # Releases nacheinander, damit jede Versionsnummer nur einmal vergeben wird
+    concurrency:
+      group: sam-release
+      cancel-in-progress: false

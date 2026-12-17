@@ -1,0 +1,8 @@
+#!/bin/sh
+# S.A.M. (Paket sam): Einrichtung wiederholen oder ändern. Zeigt bei einer Neuinstallation das Einrichtungskonto.
+#   sudo sam-setup --host sam.schultraeger.example                       Servername für nginx/TLS festlegen
+#   sudo sam-setup --host NAME --cert zertifikat.pem --key schluessel.pem  eigenes TLS-Zertifikat einspielen
+#   sudo sam-setup --skip-nginx                                          eigenen Reverse-Proxy verwenden
+# Vorhandene Einstellungen, Kennwörter und Daten bleiben erhalten (wie bei install.sh).
+if [ "$(id -u)" -ne 0 ]; then echo "Bitte mit sudo aufrufen: sudo sam-setup $*" >&2; exit 1; fi
+exec bash /opt/sam/install.sh --package "$@"

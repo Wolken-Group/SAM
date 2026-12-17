@@ -1,0 +1,7775 @@
+{
+ "_hinweis": "Erzeugt von tools/api_parity.py --emit aus den Quellen der PowerShell-Fassung 19.2.0 – nicht von Hand ändern.",
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/api/branding",
+   "auth": "none",
+   "handler": "Invoke-ApiBranding",
+   "sample": "/api/branding",
+   "effective": {
+    "handler": "Invoke-ApiBranding",
+    "auth": "none"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/guest",
+   "auth": "none",
+   "handler": "Invoke-ApiGuest",
+   "sample": "/api/guest",
+   "effective": {
+    "handler": "Invoke-ApiGuest",
+    "auth": "none"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/login",
+   "auth": "none",
+   "handler": "Invoke-ApiLogin",
+   "sample": "/api/login",
+   "effective": {
+    "handler": "Invoke-ApiLogin",
+    "auth": "none"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/logout",
+   "auth": "user",
+   "handler": "Invoke-ApiLogout",
+   "sample": "/api/logout",
+   "effective": {
+    "handler": "Invoke-ApiLogout",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/me",
+   "auth": "user",
+   "handler": "Invoke-ApiMe",
+   "sample": "/api/me",
+   "effective": {
+    "handler": "Invoke-ApiMe",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/kinds",
+   "auth": "user",
+   "handler": "Invoke-ApiKinds",
+   "sample": "/api/kinds",
+   "effective": {
+    "handler": "Invoke-ApiKinds",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/setup/password",
+   "auth": "admin",
+   "handler": "Invoke-ApiSetupPassword",
+   "sample": "/api/setup/password",
+   "effective": {
+    "handler": "Invoke-ApiSetupPassword",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/setup",
+   "auth": "admin",
+   "handler": "Invoke-ApiSetupStatus",
+   "sample": "/api/setup",
+   "effective": {
+    "handler": "Invoke-ApiSetupStatus",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/setup/close",
+   "auth": "admin",
+   "handler": "Invoke-ApiSetupClose",
+   "sample": "/api/setup/close",
+   "effective": {
+    "handler": "Invoke-ApiSetupClose",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rescue/hint",
+   "auth": "none",
+   "handler": "Invoke-ApiRescueHint",
+   "sample": "/api/rescue/hint",
+   "effective": {
+    "handler": "Invoke-ApiRescueHint",
+    "auth": "none"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/ad/status",
+   "auth": "none",
+   "handler": "Invoke-ApiAdPublicStatus",
+   "sample": "/api/ad/status",
+   "effective": {
+    "handler": "Invoke-ApiAdPublicStatus",
+    "auth": "none"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rescue",
+   "auth": "admin",
+   "handler": "Invoke-ApiRescueStatus",
+   "sample": "/api/rescue",
+   "effective": {
+    "handler": "Invoke-ApiRescueStatus",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/rescue/end",
+   "auth": "admin",
+   "handler": "Invoke-ApiRescueEnd",
+   "sample": "/api/rescue/end",
+   "effective": {
+    "handler": "Invoke-ApiRescueEnd",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/session/tenant",
+   "auth": "admin",
+   "handler": "Invoke-ApiSetTenant",
+   "sample": "/api/session/tenant",
+   "effective": {
+    "handler": "Invoke-ApiSetTenant",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/my/password",
+   "auth": "user",
+   "handler": "Invoke-ApiMyPassword",
+   "sample": "/api/my/password",
+   "effective": {
+    "handler": "Invoke-ApiMyPassword",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/accounts",
+   "auth": "admin",
+   "handler": "Invoke-ApiLocalAccounts",
+   "sample": "/api/admin/accounts",
+   "effective": {
+    "handler": "Invoke-ApiLocalAccounts",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/accounts",
+   "auth": "admin",
+   "handler": "Invoke-ApiLocalAccountCreate",
+   "sample": "/api/admin/accounts",
+   "effective": {
+    "handler": "Invoke-ApiLocalAccountCreate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/accounts/(?<sam>[a-z0-9][a-z0-9._-]{1,63})",
+   "auth": "admin",
+   "handler": "Invoke-ApiLocalAccountUpdate",
+   "sample": "/api/admin/accounts/0123456789abcdef0123456789abcdef",
+   "effective": {
+    "handler": "Invoke-ApiLocalAccountUpdate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/accounts/(?<sam>[a-z0-9][a-z0-9._-]{1,63})",
+   "auth": "admin",
+   "handler": "Invoke-ApiLocalAccountDelete",
+   "sample": "/api/admin/accounts/0123456789abcdef0123456789abcdef",
+   "effective": {
+    "handler": "Invoke-ApiLocalAccountDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/accounts/(?<sam>[a-z0-9][a-z0-9._-]{1,63})/password",
+   "auth": "admin",
+   "handler": "Invoke-ApiLocalAccountPassword",
+   "sample": "/api/admin/accounts/0123456789abcdef0123456789abcdef/password",
+   "effective": {
+    "handler": "Invoke-ApiLocalAccountPassword",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/catalog",
+   "auth": "user",
+   "handler": "Invoke-ApiCatalog",
+   "sample": "/api/catalog",
+   "effective": {
+    "handler": "Invoke-ApiCatalog",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/catalog/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})",
+   "auth": "guest",
+   "handler": "Invoke-ApiCatalogItem",
+   "sample": "/api/catalog/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiCatalogItem",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/my/loans",
+   "auth": "user",
+   "handler": "Invoke-ApiMyLoans",
+   "sample": "/api/my/loans",
+   "effective": {
+    "handler": "Invoke-ApiMyLoans",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/my/loans/(?<id>\\d{1,18})/renew",
+   "auth": "user",
+   "handler": "Invoke-ApiMyRenew",
+   "sample": "/api/my/loans/1/renew",
+   "effective": {
+    "handler": "Invoke-ApiMyRenew",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/reservations",
+   "auth": "user",
+   "handler": "Invoke-ApiReservationCreate",
+   "sample": "/api/reservations",
+   "effective": {
+    "handler": "Invoke-ApiReservationCreate",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/reservations/(?<id>\\d{1,18})",
+   "auth": "user",
+   "handler": "Invoke-ApiReservationCancel",
+   "sample": "/api/reservations/1",
+   "effective": {
+    "handler": "Invoke-ApiReservationCancel",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dashboard",
+   "auth": "staff",
+   "handler": "Invoke-ApiDashboard",
+   "sample": "/api/dashboard",
+   "effective": {
+    "handler": "Invoke-ApiDashboard",
+    "auth": "staff"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiItems",
+   "sample": "/api/items",
+   "effective": {
+    "handler": "Invoke-ApiItems",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemCreate",
+   "sample": "/api/items",
+   "effective": {
+    "handler": "Invoke-ApiItemCreate",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/export",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiItemsExport",
+   "sample": "/api/items/export",
+   "effective": {
+    "handler": "Invoke-ApiItemsExport",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/import",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemsImport",
+   "sample": "/api/items/import",
+   "effective": {
+    "handler": "Invoke-ApiItemsImport",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemUpdate",
+   "sample": "/api/items/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiItemUpdate",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemDelete",
+   "sample": "/api/items/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiItemDelete",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})/history",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiItemHistory",
+   "sample": "/api/items/INV-0000001/history",
+   "effective": {
+    "handler": "Invoke-ApiItemHistory",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})/transfer",
+   "auth": "admin",
+   "handler": "Invoke-ApiItemTransfer",
+   "sample": "/api/items/INV-0000001/transfer",
+   "effective": {
+    "handler": "Invoke-ApiItemTransfer",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/lookup/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiLookup",
+   "sample": "/api/lookup/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiLookup",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/search",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiUsersSearch",
+   "sample": "/api/users/search",
+   "effective": {
+    "handler": "Invoke-ApiUsersSearch",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/loans",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoans",
+   "sample": "/api/loans",
+   "effective": {
+    "handler": "Invoke-ApiLoans",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoanCreate",
+   "sample": "/api/loans",
+   "effective": {
+    "handler": "Invoke-ApiLoanCreate",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/return",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoanReturn",
+   "sample": "/api/loans/return",
+   "effective": {
+    "handler": "Invoke-ApiLoanReturn",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/(?<id>\\d{1,18})/renew",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoanRenew",
+   "sample": "/api/loans/1/renew",
+   "effective": {
+    "handler": "Invoke-ApiLoanRenew",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/(?<id>\\d{1,18})/due",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoanSetDue",
+   "sample": "/api/loans/1/due",
+   "effective": {
+    "handler": "Invoke-ApiLoanSetDue",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/return-many",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoansReturnMany",
+   "sample": "/api/loans/return-many",
+   "effective": {
+    "handler": "Invoke-ApiLoansReturnMany",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/renew-many",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoansRenewMany",
+   "sample": "/api/loans/renew-many",
+   "effective": {
+    "handler": "Invoke-ApiLoansRenewMany",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/loans/batch/(?<batch>[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiLoanBatch",
+   "sample": "/api/loans/batch/01234567-89ab-cdef-0123-456789abcdef",
+   "effective": {
+    "handler": "Invoke-ApiLoanBatch",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reservations",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiReservations",
+   "sample": "/api/reservations",
+   "effective": {
+    "handler": "Invoke-ApiReservations",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/patterns",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiInvPatterns",
+   "sample": "/api/inventory/patterns",
+   "effective": {
+    "handler": "Invoke-ApiInvPatterns",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/preview",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiInvPreview",
+   "sample": "/api/inventory/preview",
+   "effective": {
+    "handler": "Invoke-ApiInvPreview",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/series",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiInvSeries",
+   "sample": "/api/inventory/series",
+   "effective": {
+    "handler": "Invoke-ApiInvSeries",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/categories",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiCategories",
+   "sample": "/api/categories",
+   "effective": {
+    "handler": "Invoke-ApiCategories",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/categories",
+   "auth": "perm:categories.manage",
+   "handler": "Invoke-ApiCategoryCreate",
+   "sample": "/api/categories",
+   "effective": {
+    "handler": "Invoke-ApiCategoryCreate",
+    "auth": "perm:categories.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/categories/(?<id>\\d{1,18})",
+   "auth": "perm:categories.manage",
+   "handler": "Invoke-ApiCategoryUpdate",
+   "sample": "/api/categories/1",
+   "effective": {
+    "handler": "Invoke-ApiCategoryUpdate",
+    "auth": "perm:categories.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/categories/(?<id>\\d{1,18})",
+   "auth": "perm:categories.manage",
+   "handler": "Invoke-ApiCategoryDelete",
+   "sample": "/api/categories/1",
+   "effective": {
+    "handler": "Invoke-ApiCategoryDelete",
+    "auth": "perm:categories.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/category",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemsCategory",
+   "sample": "/api/items/category",
+   "effective": {
+    "handler": "Invoke-ApiItemsCategory",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/flags",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemsFlags",
+   "sample": "/api/items/flags",
+   "effective": {
+    "handler": "Invoke-ApiItemsFlags",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/delete",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemsDelete",
+   "sample": "/api/items/delete",
+   "effective": {
+    "handler": "Invoke-ApiItemsDelete",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/groups",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiGroups",
+   "sample": "/api/groups",
+   "effective": {
+    "handler": "Invoke-ApiGroups",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups",
+   "auth": "perm:groups.manage",
+   "handler": "Invoke-ApiGroupCreate",
+   "sample": "/api/groups",
+   "effective": {
+    "handler": "Invoke-ApiGroupCreate",
+    "auth": "perm:groups.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiGroupGet",
+   "sample": "/api/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiGroupGet",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})",
+   "auth": "perm:groups.manage",
+   "handler": "Invoke-ApiGroupUpdate",
+   "sample": "/api/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiGroupUpdate",
+    "auth": "perm:groups.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})",
+   "auth": "perm:groups.manage",
+   "handler": "Invoke-ApiGroupDelete",
+   "sample": "/api/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiGroupDelete",
+    "auth": "perm:groups.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})/members",
+   "auth": "perm:groups.manage",
+   "handler": "Invoke-ApiGroupMembersAdd",
+   "sample": "/api/groups/1/members",
+   "effective": {
+    "handler": "Invoke-ApiGroupMembersAdd",
+    "auth": "perm:groups.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})/members/remove",
+   "auth": "perm:groups.manage",
+   "handler": "Invoke-ApiGroupMembersRemove",
+   "sample": "/api/groups/1/members/remove",
+   "effective": {
+    "handler": "Invoke-ApiGroupMembersRemove",
+    "auth": "perm:groups.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/(?<id>GR-[0-9]{4,12}|[0-9]{1,18})/lend",
+   "auth": "perm:loans.manage",
+   "handler": "Invoke-ApiGroupLend",
+   "sample": "/api/groups/1/lend",
+   "effective": {
+    "handler": "Invoke-ApiGroupLend",
+    "auth": "perm:loans.manage"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sources",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiMetaSources",
+   "sample": "/api/meta/sources",
+   "effective": {
+    "handler": "Invoke-ApiMetaSources",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/search",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiMetaSearch",
+   "sample": "/api/meta/search",
+   "effective": {
+    "handler": "Invoke-ApiMetaSearch",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/cover",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiMetaCover",
+   "sample": "/api/meta/cover",
+   "effective": {
+    "handler": "Invoke-ApiMetaCover",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/image-candidates",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiImageCandidates",
+   "sample": "/api/meta/image-candidates",
+   "effective": {
+    "handler": "Invoke-ApiImageCandidates",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/image-candidates/(?<token>[0-9a-f]{32})/thumb",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiImageCandidateThumb",
+   "sample": "/api/meta/image-candidates/0123456789abcdef0123456789abcdef/thumb",
+   "effective": {
+    "handler": "Invoke-ApiImageCandidateThumb",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/image-pick",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiImagePick",
+   "sample": "/api/meta/image-pick",
+   "effective": {
+    "handler": "Invoke-ApiImagePick",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/images",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiImageUpload",
+   "sample": "/api/images",
+   "effective": {
+    "handler": "Invoke-ApiImageUpload",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/images/todo",
+   "auth": "admin",
+   "handler": "Invoke-ApiImageNormalizeList",
+   "sample": "/api/images/todo",
+   "effective": {
+    "handler": "Invoke-ApiImageNormalizeList",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/images/(?<id>\\d{1,18})/normalize",
+   "auth": "admin",
+   "handler": "Invoke-ApiImageNormalize",
+   "sample": "/api/images/1/normalize",
+   "effective": {
+    "handler": "Invoke-ApiImageNormalize",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/images/(?<id>\\d{1,18})",
+   "auth": "guest",
+   "handler": "Invoke-ApiImageGet",
+   "sample": "/api/images/1",
+   "effective": {
+    "handler": "Invoke-ApiImageGet",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/changes",
+   "auth": "staff",
+   "handler": "Invoke-ApiMetaChanges",
+   "sample": "/api/meta/changes",
+   "effective": {
+    "handler": "Invoke-ApiMetaChanges",
+    "auth": "staff"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/changes/count",
+   "auth": "staff",
+   "handler": "Invoke-ApiMetaChangesCount",
+   "sample": "/api/meta/changes/count",
+   "effective": {
+    "handler": "Invoke-ApiMetaChangesCount",
+    "auth": "staff"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/changes/(?<id>\\d{1,18})/approve",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaChangeApprove",
+   "sample": "/api/meta/changes/1/approve",
+   "effective": {
+    "handler": "Invoke-ApiMetaChangeApprove",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/changes/(?<id>\\d{1,18})/reject",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaChangeReject",
+   "sample": "/api/meta/changes/1/reject",
+   "effective": {
+    "handler": "Invoke-ApiMetaChangeReject",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/changes/(?<id>\\d{1,18})/withdraw",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiMetaChangeWithdraw",
+   "sample": "/api/meta/changes/1/withdraw",
+   "effective": {
+    "handler": "Invoke-ApiMetaChangeWithdraw",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sync/status",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncStatus",
+   "sample": "/api/meta/sync/status",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncStatus",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sync",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncList",
+   "sample": "/api/meta/sync",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncList",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/run",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncRun",
+   "sample": "/api/meta/sync/run",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncRun",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/check",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncCheck",
+   "sample": "/api/meta/sync/check",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncCheck",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/dismiss",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncDismiss",
+   "sample": "/api/meta/sync/dismiss",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncDismiss",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/propose",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaSyncPropose",
+   "sample": "/api/meta/sync/propose",
+   "effective": {
+    "handler": "Invoke-ApiMetaSyncPropose",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/covers/status",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaCoverStatus",
+   "sample": "/api/meta/covers/status",
+   "effective": {
+    "handler": "Invoke-ApiMetaCoverStatus",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/covers",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaCoverList",
+   "sample": "/api/meta/covers",
+   "effective": {
+    "handler": "Invoke-ApiMetaCoverList",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/covers/set",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMetaCoverSet",
+   "sample": "/api/meta/covers/set",
+   "effective": {
+    "handler": "Invoke-ApiMetaCoverSet",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/covers/job",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiCoverJobStatus",
+   "sample": "/api/covers/job",
+   "effective": {
+    "handler": "Invoke-ApiCoverJobStatus",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/covers/job",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiCoverJobStart",
+   "sample": "/api/covers/job",
+   "effective": {
+    "handler": "Invoke-ApiCoverJobStart",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse",
+   "auth": "guest",
+   "handler": "Invoke-ApiBrowse",
+   "sample": "/api/browse",
+   "effective": {
+    "handler": "Invoke-ApiBrowse",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/search",
+   "auth": "guest",
+   "handler": "Invoke-ApiBrowseSearch",
+   "sample": "/api/browse/search",
+   "effective": {
+    "handler": "Invoke-ApiBrowseSearch",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/suggest",
+   "auth": "guest",
+   "handler": "Invoke-ApiBrowseSuggest",
+   "sample": "/api/browse/suggest",
+   "effective": {
+    "handler": "Invoke-ApiBrowseSuggest",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/similar/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})",
+   "auth": "guest",
+   "handler": "Invoke-ApiBrowseSimilar",
+   "sample": "/api/browse/similar/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiBrowseSimilar",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/items",
+   "auth": "perm:bookings.create",
+   "handler": "Invoke-ApiBookingItems",
+   "sample": "/api/bookings/items",
+   "effective": {
+    "handler": "Invoke-ApiBookingItems",
+    "auth": "perm:bookings.create"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/set-check",
+   "auth": "perm:bookings.create",
+   "handler": "Invoke-ApiBookingSetCheck",
+   "sample": "/api/bookings/set-check",
+   "effective": {
+    "handler": "Invoke-ApiBookingSetCheck",
+    "auth": "perm:bookings.create"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/mine",
+   "auth": "user",
+   "handler": "Invoke-ApiBookingsMine",
+   "sample": "/api/bookings/mine",
+   "effective": {
+    "handler": "Invoke-ApiBookingsMine",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings",
+   "auth": "perm:bookings.create",
+   "handler": "Invoke-ApiBookings",
+   "sample": "/api/bookings",
+   "effective": {
+    "handler": "Invoke-ApiBookings",
+    "auth": "perm:bookings.create"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/bookings",
+   "auth": "perm:bookings.create",
+   "handler": "Invoke-ApiBookingCreate",
+   "sample": "/api/bookings",
+   "effective": {
+    "handler": "Invoke-ApiBookingCreate",
+    "auth": "perm:bookings.create"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/bookings/(?<id>\\d{1,18})",
+   "auth": "user",
+   "handler": "Invoke-ApiBookingCancel",
+   "sample": "/api/bookings/1",
+   "effective": {
+    "handler": "Invoke-ApiBookingCancel",
+    "auth": "user"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/damage-types",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiDamageTypes",
+   "sample": "/api/damage-types",
+   "effective": {
+    "handler": "Invoke-ApiDamageTypes",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/damage-types",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiDamageTypeCreate",
+   "sample": "/api/damage-types",
+   "effective": {
+    "handler": "Invoke-ApiDamageTypeCreate",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/damage-types/defaults",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiDamageTypeDefaults",
+   "sample": "/api/damage-types/defaults",
+   "effective": {
+    "handler": "Invoke-ApiDamageTypeDefaults",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/damage-types/(?<id>\\d{1,18})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiDamageTypeUpdate",
+   "sample": "/api/damage-types/1",
+   "effective": {
+    "handler": "Invoke-ApiDamageTypeUpdate",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/damage-types/(?<id>\\d{1,18})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiDamageTypeDelete",
+   "sample": "/api/damage-types/1",
+   "effective": {
+    "handler": "Invoke-ApiDamageTypeDelete",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})/damages",
+   "auth": "perm:items.view",
+   "handler": "Invoke-ApiItemDamages",
+   "sample": "/api/items/INV-0000001/damages",
+   "effective": {
+    "handler": "Invoke-ApiItemDamages",
+    "auth": "perm:items.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/items/(?<inv>[A-Za-z0-9][A-Za-z0-9._-]{0,39})/damages",
+   "auth": "perm:items.edit",
+   "handler": "Invoke-ApiItemDamagesSet",
+   "sample": "/api/items/INV-0000001/damages",
+   "effective": {
+    "handler": "Invoke-ApiItemDamagesSet",
+    "auth": "perm:items.edit"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/catalog",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermCatalog",
+   "sample": "/api/perms/catalog",
+   "effective": {
+    "handler": "Invoke-ApiPermCatalog",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/overview",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermOverview",
+   "sample": "/api/perms/overview",
+   "effective": {
+    "handler": "Invoke-ApiPermOverview",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/perms/subject",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermSet",
+   "sample": "/api/perms/subject",
+   "effective": {
+    "handler": "Invoke-ApiPermSet",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/users",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermUsers",
+   "sample": "/api/perms/users",
+   "effective": {
+    "handler": "Invoke-ApiPermUsers",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/directory",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiDirectoryBrowse",
+   "sample": "/api/perms/directory",
+   "effective": {
+    "handler": "Invoke-ApiDirectoryBrowse",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/effective",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermEffective",
+   "sample": "/api/perms/effective",
+   "effective": {
+    "handler": "Invoke-ApiPermEffective",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/groups",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroups",
+   "sample": "/api/perms/groups",
+   "effective": {
+    "handler": "Invoke-ApiPermGroups",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupCreate",
+   "sample": "/api/perms/groups",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupCreate",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/groups/(?<id>\\d{1,18})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupGet",
+   "sample": "/api/perms/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupGet",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/perms/groups/(?<id>\\d{1,18})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupUpdate",
+   "sample": "/api/perms/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupUpdate",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/perms/groups/(?<id>\\d{1,18})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupDelete",
+   "sample": "/api/perms/groups/1",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupDelete",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups/(?<id>\\d{1,18})/members",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupMembersAdd",
+   "sample": "/api/perms/groups/1/members",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupMembersAdd",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups/(?<id>\\d{1,18})/members/remove",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiPermGroupMembersRemove",
+   "sample": "/api/perms/groups/1/members/remove",
+   "effective": {
+    "handler": "Invoke-ApiPermGroupMembersRemove",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/school/guest",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolGuest",
+   "sample": "/api/school/guest",
+   "effective": {
+    "handler": "Invoke-ApiSchoolGuest",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/school/guest",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolGuestSave",
+   "sample": "/api/school/guest",
+   "effective": {
+    "handler": "Invoke-ApiSchoolGuestSave",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/mail/settings",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMailSettings",
+   "sample": "/api/mail/settings",
+   "effective": {
+    "handler": "Invoke-ApiMailSettings",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/mail/settings",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMailSettingsSave",
+   "sample": "/api/mail/settings",
+   "effective": {
+    "handler": "Invoke-ApiMailSettingsSave",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/mail/test",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMailTest",
+   "sample": "/api/mail/test",
+   "effective": {
+    "handler": "Invoke-ApiMailTest",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/mail/outbox",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMailOutbox",
+   "sample": "/api/mail/outbox",
+   "effective": {
+    "handler": "Invoke-ApiMailOutbox",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/mail/outbox/(?<id>\\d{1,18})/(?<action>retry|cancel)",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiMailOutboxAction",
+   "sample": "/api/mail/outbox/1/retry",
+   "effective": {
+    "handler": "Invoke-ApiMailOutboxAction",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiUsers",
+   "sample": "/api/users",
+   "effective": {
+    "handler": "Invoke-ApiUsers",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/users/mail-import",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiUsersMailImport",
+   "sample": "/api/users/mail-import",
+   "effective": {
+    "handler": "Invoke-ApiUsersMailImport",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/(?<sam>[A-Za-z0-9][A-Za-z0-9._@-]{0,63})/loans",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiUserLoans",
+   "sample": "/api/users/INV-0000001/loans",
+   "effective": {
+    "handler": "Invoke-ApiUserLoans",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/users/(?<sam>[A-Za-z0-9][A-Za-z0-9._@-]{0,63})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiUserUpdate",
+   "sample": "/api/users/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiUserUpdate",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/users/(?<sam>[A-Za-z0-9][A-Za-z0-9._@-]{0,63})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiUserDelete",
+   "sample": "/api/users/INV-0000001",
+   "effective": {
+    "handler": "Invoke-ApiUserDelete",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reports/overview",
+   "auth": "perm:reports.view",
+   "handler": "Invoke-ApiReportOverview",
+   "sample": "/api/reports/overview",
+   "effective": {
+    "handler": "Invoke-ApiReportOverview",
+    "auth": "perm:reports.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reports/export",
+   "auth": "perm:reports.view",
+   "handler": "Invoke-ApiReportExport",
+   "sample": "/api/reports/export",
+   "effective": {
+    "handler": "Invoke-ApiReportExport",
+    "auth": "perm:reports.view"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/tenants",
+   "auth": "admin",
+   "handler": "Invoke-ApiTenants",
+   "sample": "/api/admin/tenants",
+   "effective": {
+    "handler": "Invoke-ApiTenants",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/tenants",
+   "auth": "admin",
+   "handler": "Invoke-ApiTenantCreate",
+   "sample": "/api/admin/tenants",
+   "effective": {
+    "handler": "Invoke-ApiTenantCreate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/tenants/(?<id>[a-z0-9][a-z0-9-]{1,38})",
+   "auth": "admin",
+   "handler": "Invoke-ApiTenantUpdate",
+   "sample": "/api/admin/tenants/0123456789abcdef0123456789abcdef",
+   "effective": {
+    "handler": "Invoke-ApiTenantUpdate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/tenants/(?<id>[a-z0-9][a-z0-9-]{1,38})/logo",
+   "auth": "admin",
+   "handler": "Invoke-ApiTenantLogoSet",
+   "sample": "/api/admin/tenants/0123456789abcdef0123456789abcdef/logo",
+   "effective": {
+    "handler": "Invoke-ApiTenantLogoSet",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/tenants/(?<id>[a-z0-9][a-z0-9-]{1,38})/logo",
+   "auth": "admin",
+   "handler": "Invoke-ApiTenantLogoDelete",
+   "sample": "/api/admin/tenants/0123456789abcdef0123456789abcdef/logo",
+   "effective": {
+    "handler": "Invoke-ApiTenantLogoDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/tenants/(?<id>[a-z0-9][a-z0-9-]{1,38})/logo",
+   "auth": "guest",
+   "handler": "Invoke-ApiTenantLogo",
+   "sample": "/api/tenants/0123456789abcdef0123456789abcdef/logo",
+   "effective": {
+    "handler": "Invoke-ApiTenantLogo",
+    "auth": "guest"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/inventory-patterns",
+   "auth": "admin",
+   "handler": "Invoke-ApiInvPatternsSave",
+   "sample": "/api/admin/inventory-patterns",
+   "effective": {
+    "handler": "Invoke-ApiInvPatternsSave",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/inventory-series",
+   "auth": "admin",
+   "handler": "Invoke-ApiInvSeriesCreate",
+   "sample": "/api/admin/inventory-series",
+   "effective": {
+    "handler": "Invoke-ApiInvSeriesCreate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/inventory-series/(?<id>\\d{1,18})",
+   "auth": "admin",
+   "handler": "Invoke-ApiInvSeriesUpdate",
+   "sample": "/api/admin/inventory-series/1",
+   "effective": {
+    "handler": "Invoke-ApiInvSeriesUpdate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/inventory-series/(?<id>\\d{1,18})",
+   "auth": "admin",
+   "handler": "Invoke-ApiInvSeriesDelete",
+   "sample": "/api/admin/inventory-series/1",
+   "effective": {
+    "handler": "Invoke-ApiInvSeriesDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/stats",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdminStats",
+   "sample": "/api/admin/stats",
+   "effective": {
+    "handler": "Invoke-ApiAdminStats",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/admins",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdminList",
+   "sample": "/api/admin/admins",
+   "effective": {
+    "handler": "Invoke-ApiAdminList",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/admins/search",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdminSearch",
+   "sample": "/api/admin/admins/search",
+   "effective": {
+    "handler": "Invoke-ApiAdminSearch",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/directory",
+   "auth": "admin",
+   "handler": "Invoke-ApiDirectoryBrowse",
+   "sample": "/api/admin/directory",
+   "effective": {
+    "handler": "Invoke-ApiDirectoryBrowse",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/admins",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdminAdd",
+   "sample": "/api/admin/admins",
+   "effective": {
+    "handler": "Invoke-ApiAdminAdd",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/admins/(?<id>\\d{1,18})",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdminRemove",
+   "sample": "/api/admin/admins/1",
+   "effective": {
+    "handler": "Invoke-ApiAdminRemove",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/meta-cache",
+   "auth": "admin",
+   "handler": "Invoke-ApiMetaCacheStatus",
+   "sample": "/api/admin/meta-cache",
+   "effective": {
+    "handler": "Invoke-ApiMetaCacheStatus",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/meta-cache",
+   "auth": "admin",
+   "handler": "Invoke-ApiMetaCacheClear",
+   "sample": "/api/admin/meta-cache",
+   "effective": {
+    "handler": "Invoke-ApiMetaCacheClear",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/audit",
+   "auth": "admin",
+   "handler": "Invoke-ApiAudit",
+   "sample": "/api/admin/audit",
+   "effective": {
+    "handler": "Invoke-ApiAudit",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/sync",
+   "auth": "admin",
+   "handler": "Invoke-ApiSyncStatus",
+   "sample": "/api/admin/sync",
+   "effective": {
+    "handler": "Invoke-ApiSyncStatus",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/sync",
+   "auth": "admin",
+   "handler": "Invoke-ApiSyncStart",
+   "sample": "/api/admin/sync",
+   "effective": {
+    "handler": "Invoke-ApiSyncStart",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/ad/servers",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdServers",
+   "sample": "/api/admin/ad/servers",
+   "effective": {
+    "handler": "Invoke-ApiAdServers",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/servers/test",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdServerTest",
+   "sample": "/api/admin/ad/servers/test",
+   "effective": {
+    "handler": "Invoke-ApiAdServerTest",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/servers/reset",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdServerReset",
+   "sample": "/api/admin/ad/servers/reset",
+   "effective": {
+    "handler": "Invoke-ApiAdServerReset",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/ad/health",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiAdHealth",
+   "sample": "/api/ad/health",
+   "effective": {
+    "handler": "Invoke-ApiAdHealth",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/health/check",
+   "auth": "admin",
+   "handler": "Invoke-ApiAdHealthCheck",
+   "sample": "/api/admin/ad/health/check",
+   "effective": {
+    "handler": "Invoke-ApiAdHealthCheck",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/kinds",
+   "auth": "admin",
+   "handler": "Invoke-ApiKindCreate",
+   "sample": "/api/admin/kinds",
+   "effective": {
+    "handler": "Invoke-ApiKindCreate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/device-import",
+   "auth": "admin",
+   "handler": "Invoke-ApiDeviceImport",
+   "sample": "/api/admin/device-import",
+   "effective": {
+    "handler": "Invoke-ApiDeviceImport",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/settings",
+   "auth": "admin",
+   "handler": "Invoke-ApiSettings",
+   "sample": "/api/admin/settings",
+   "effective": {
+    "handler": "Invoke-ApiSettings",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/settings",
+   "auth": "admin",
+   "handler": "Invoke-ApiSettingsSave",
+   "sample": "/api/admin/settings",
+   "effective": {
+    "handler": "Invoke-ApiSettingsSave",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/sources/test",
+   "auth": "admin",
+   "handler": "Invoke-ApiSourceTest",
+   "sample": "/api/admin/sources/test",
+   "effective": {
+    "handler": "Invoke-ApiSourceTest",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/kinds/(?<key>[a-z][a-z0-9_]{1,29})",
+   "auth": "admin",
+   "handler": "Invoke-ApiKindUpdate",
+   "sample": "/api/admin/kinds/testkonto",
+   "effective": {
+    "handler": "Invoke-ApiKindUpdate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/kinds/(?<key>[a-z][a-z0-9_]{1,29})",
+   "auth": "admin",
+   "handler": "Invoke-ApiKindDelete",
+   "sample": "/api/admin/kinds/testkonto",
+   "effective": {
+    "handler": "Invoke-ApiKindDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/label-layouts",
+   "auth": "staff",
+   "handler": "Invoke-ApiLabelLayouts",
+   "sample": "/api/label-layouts",
+   "effective": {
+    "handler": "Invoke-ApiLabelLayouts",
+    "auth": "staff"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/label-layouts",
+   "auth": "admin",
+   "handler": "Invoke-ApiLabelLayoutCreate",
+   "sample": "/api/admin/label-layouts",
+   "effective": {
+    "handler": "Invoke-ApiLabelLayoutCreate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/label-layouts/(?<id>\\d{1,18})",
+   "auth": "admin",
+   "handler": "Invoke-ApiLabelLayoutUpdate",
+   "sample": "/api/admin/label-layouts/1",
+   "effective": {
+    "handler": "Invoke-ApiLabelLayoutUpdate",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/label-layouts/(?<id>\\d{1,18})/default",
+   "auth": "admin",
+   "handler": "Invoke-ApiLabelLayoutDefault",
+   "sample": "/api/admin/label-layouts/1/default",
+   "effective": {
+    "handler": "Invoke-ApiLabelLayoutDefault",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/label-layouts/(?<id>\\d{1,18})",
+   "auth": "admin",
+   "handler": "Invoke-ApiLabelLayoutDelete",
+   "sample": "/api/admin/label-layouts/1",
+   "effective": {
+    "handler": "Invoke-ApiLabelLayoutDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackup",
+   "sample": "/api/admin/backup",
+   "effective": {
+    "handler": "Invoke-ApiBackup",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/backup",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupSave",
+   "sample": "/api/admin/backup",
+   "effective": {
+    "handler": "Invoke-ApiBackupSave",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup/status",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupStatus",
+   "sample": "/api/admin/backup/status",
+   "effective": {
+    "handler": "Invoke-ApiBackupStatus",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/check",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupCheck",
+   "sample": "/api/admin/backup/check",
+   "effective": {
+    "handler": "Invoke-ApiBackupCheck",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/run",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupRun",
+   "sample": "/api/admin/backup/run",
+   "effective": {
+    "handler": "Invoke-ApiBackupRun",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/backup/files/(?<name>bibliothek-\\d{8}-\\d{6})",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupFileDelete",
+   "sample": "/api/admin/backup/files/bibliothek-20261201-020000",
+   "effective": {
+    "handler": "Invoke-ApiBackupFileDelete",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup/files/(?<name>bibliothek-\\d{8}-\\d{6})/download",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupFileDownload",
+   "sample": "/api/admin/backup/files/bibliothek-20261201-020000/download",
+   "effective": {
+    "handler": "Invoke-ApiBackupFileDownload",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/files/(?<name>bibliothek-\\d{8}-\\d{6})/verify",
+   "auth": "admin",
+   "handler": "Invoke-ApiBackupFileVerify",
+   "sample": "/api/admin/backup/files/bibliothek-20261201-020000/verify",
+   "effective": {
+    "handler": "Invoke-ApiBackupFileVerify",
+    "auth": "admin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolBackup",
+   "sample": "/api/backup/school",
+   "effective": {
+    "handler": "Invoke-ApiSchoolBackup",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/backup/school",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolBackupSave",
+   "sample": "/api/backup/school",
+   "effective": {
+    "handler": "Invoke-ApiSchoolBackupSave",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school/status",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolBackupStatus",
+   "sample": "/api/backup/school/status",
+   "effective": {
+    "handler": "Invoke-ApiSchoolBackupStatus",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/run",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolBackupRun",
+   "sample": "/api/backup/school/run",
+   "effective": {
+    "handler": "Invoke-ApiSchoolBackupRun",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/(?<name>bibliothek-[a-z0-9][a-z0-9-]{1,38}-\\d{8}-\\d{6})/verify",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolRevisionVerify",
+   "sample": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/verify",
+   "effective": {
+    "handler": "Invoke-ApiSchoolRevisionVerify",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school/revisions/(?<name>bibliothek-[a-z0-9][a-z0-9-]{1,38}-\\d{8}-\\d{6})/download",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolRevisionDownload",
+   "sample": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/download",
+   "effective": {
+    "handler": "Invoke-ApiSchoolRevisionDownload",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/backup/school/revisions/(?<name>bibliothek-[a-z0-9][a-z0-9-]{1,38}-\\d{8}-\\d{6})",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolRevisionDelete",
+   "sample": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000",
+   "effective": {
+    "handler": "Invoke-ApiSchoolRevisionDelete",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/(?<name>bibliothek-[a-z0-9][a-z0-9-]{1,38}-\\d{8}-\\d{6})/preview",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolRevisionPreview",
+   "sample": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/preview",
+   "effective": {
+    "handler": "Invoke-ApiSchoolRevisionPreview",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/(?<name>bibliothek-[a-z0-9][a-z0-9-]{1,38}-\\d{8}-\\d{6})/restore",
+   "auth": "libadmin",
+   "handler": "Invoke-ApiSchoolRevisionRestore",
+   "sample": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/restore",
+   "effective": {
+    "handler": "Invoke-ApiSchoolRevisionRestore",
+    "auth": "libadmin"
+   },
+   "wrongMethod": "PATCH"
+  }
+ ],
+ "settings": {
+  "settings": [
+   {
+    "id": "server",
+    "title": "Server und Anmeldung",
+    "note": null,
+    "fields": [
+     {
+      "path": "Server.Prefix",
+      "type": "list",
+      "label": "Adressen, an denen der Server lauscht",
+      "help": "Eine Adresse je Zeile, z. B. http://127.0.0.1:8080/ (TLS übernimmt nginx).",
+      "restart": true,
+      "readonly": false,
+      "value": [
+       "http://127.0.0.1:8080/"
+      ]
+     },
+     {
+      "path": "Server.Workers",
+      "type": "int",
+      "label": "Gleichzeitige Anfragen (Worker)",
+      "help": null,
+      "restart": true,
+      "readonly": false,
+      "min": 1,
+      "max": 64,
+      "value": 8
+     },
+     {
+      "path": "Server.SessionMinutes",
+      "type": "int",
+      "label": "Höchstdauer einer Anmeldung (Minuten)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 10,
+      "max": 10080,
+      "value": 480
+     },
+     {
+      "path": "Server.SessionIdleMinutes",
+      "type": "int",
+      "label": "Abmeldung nach Untätigkeit (Minuten)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 1440,
+      "value": 60
+     },
+     {
+      "path": "Server.TrustProxy",
+      "type": "bool",
+      "label": "Angaben des Proxys (nginx) zur Client-Adresse vertrauen",
+      "help": "Nur einschalten, wenn der Server ausschließlich über nginx auf demselben Rechner erreichbar ist.",
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Server.LoginMaxFailuresUser",
+      "type": "int",
+      "label": "Fehlversuche je Benutzername bis zur Sperre (15 Minuten)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 3,
+      "max": 50,
+      "value": 5
+     },
+     {
+      "path": "Server.LoginMaxFailuresIp",
+      "type": "int",
+      "label": "Fehlversuche je IP-Adresse bis zur Sperre (15 Minuten)",
+      "help": "Hinter dem NAT einer Schule teilen sich alle Geräte eine Adresse – nicht zu niedrig wählen.",
+      "restart": false,
+      "readonly": false,
+      "min": 20,
+      "max": 10000,
+      "value": 200
+     }
+    ]
+   },
+   {
+    "id": "database",
+    "title": "Datenbank",
+    "note": "Diese Angaben braucht der Server, um die Datenbank überhaupt zu erreichen – sie stehen deshalb in Umgebungsvariablen (Umgebungsdatei bibliothek.env bzw. secrets.env: BIBLIOTHEK_DB_HOST, BIBLIOTHEK_DB_PORT, BIBLIOTHEK_DB_NAME, BIBLIOTHEK_DB_USER, BIBLIOTHEK_DB_SSLMODE, BIBLIOTHEK_DB_POOL) und lassen sich hier nicht ändern (Änderung dort, danach Neustart). Das Kennwort steht ebenfalls in der Umgebungsdatei (Name der Variablen unten).",
+    "fields": [
+     {
+      "path": "Database.Host",
+      "type": "string",
+      "label": "Server",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "value": "127.0.0.1"
+     },
+     {
+      "path": "Database.Port",
+      "type": "int",
+      "label": "Port",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "min": 1,
+      "max": 65535,
+      "value": 5432
+     },
+     {
+      "path": "Database.Name",
+      "type": "string",
+      "label": "Datenbank",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "value": "bibliothek"
+     },
+     {
+      "path": "Database.User",
+      "type": "string",
+      "label": "Benutzer",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "value": "bibliothek"
+     },
+     {
+      "path": "Database.PasswordEnv",
+      "type": "string",
+      "label": "Umgebungsvariable mit dem Kennwort",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "value": "BIBLIOTHEK_DB_PASSWORD"
+     },
+     {
+      "path": "Database.MaxPoolSize",
+      "type": "int",
+      "label": "Höchstzahl gleichzeitiger Verbindungen",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "min": 5,
+      "max": 500,
+      "value": 40
+     },
+     {
+      "path": "Database.SslMode",
+      "type": "enum",
+      "label": "Verschlüsselung",
+      "help": null,
+      "restart": true,
+      "readonly": true,
+      "options": [
+       {
+        "value": "Disable",
+        "label": "aus"
+       },
+       {
+        "value": "Allow",
+        "label": "wenn der Server es verlangt"
+       },
+       {
+        "value": "Prefer",
+        "label": "wenn möglich (Standard)"
+       },
+       {
+        "value": "Require",
+        "label": "immer"
+       },
+       {
+        "value": "VerifyCA",
+        "label": "immer, Zertifikat prüfen"
+       },
+       {
+        "value": "VerifyFull",
+        "label": "immer, Zertifikat und Namen prüfen"
+       }
+      ],
+      "value": "Prefer"
+     }
+    ]
+   },
+   {
+    "id": "ad",
+    "title": "Active Directory",
+    "note": "Das Kennwort des Dienstkontos steht in der Umgebungsdatei (Name der Variablen unten). Falsche Angaben verhindern die Anmeldung – nach dem Speichern bitte mit einem zweiten Browser die Anmeldung prüfen, bevor Sie sich abmelden.",
+    "fields": [
+     {
+      "path": "Auth.Ad.Servers",
+      "type": "adservers",
+      "label": "Domänencontroller (Reihenfolge = Priorität)",
+      "help": "Oben steht der bevorzugte Server. Fällt er aus (keine Verbindung, Zeitüberschreitung, TLS-Fehler), nimmt S.A.M. den nächsten; ein falsches Kennwort führt nie zum Wechsel. Port und Verschlüsselung leer = gemeinsame Werte darunter. Keine Zeile = kein Active Directory: Anmeldung nur mit lokalen Konten (Schulträger → Benutzerkonten).",
+      "restart": false,
+      "readonly": false
+     },
+     {
+      "path": "Auth.Ad.Port",
+      "type": "int",
+      "label": "Port (gemeinsam für alle Server ohne eigenen Port)",
+      "help": "636 = LDAPS, 389 = LDAP (mit STARTTLS)",
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 65535,
+      "value": 636
+     },
+     {
+      "path": "Auth.Ad.UseSsl",
+      "type": "bool",
+      "label": "LDAPS (verschlüsselt ab Verbindungsaufbau; gemeinsam)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Auth.Ad.UseStartTls",
+      "type": "bool",
+      "label": "STARTTLS (bei Port 389; gemeinsam)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": false
+     },
+     {
+      "path": "Auth.Ad.ConnectTimeoutSeconds",
+      "type": "int",
+      "label": "Zeitlimit Verbindungsaufbau je Server (Sekunden)",
+      "help": "Antwortet ein Server so lange nicht, kommt der nächste dran. Klein halten (2–5 Sekunden), sonst wartet die Anmeldung bei einem Ausfall entsprechend.",
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 60,
+      "value": 3
+     },
+     {
+      "path": "Auth.Ad.FailoverHoldSeconds",
+      "type": "int",
+      "label": "Ausgefallenen Server überspringen für … Sekunden",
+      "help": "Danach versucht S.A.M. wieder zuerst den bevorzugten Server. 0 = nicht merken (jede Verbindung beginnt oben).",
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 3600,
+      "value": 300
+     },
+     {
+      "path": "Auth.Ad.HealthCheckSeconds",
+      "type": "int",
+      "label": "Domänencontroller im Hintergrund prüfen alle … Sekunden",
+      "help": "Für die Warnleiste „Active Directory nicht erreichbar“: S.A.M. prüft jeden Server (Verbindung, Verschlüsselung, Anmeldung des Dienstkontos). 0 = aus (dann zählen nur echte Anmeldungen und der Abgleich); Werte unter 30 gelten als 30.",
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 3600,
+      "value": 120
+     },
+     {
+      "path": "Auth.Ad.BaseDn",
+      "type": "string",
+      "label": "Basis-DN",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Auth.Ad.BindUser",
+      "type": "string",
+      "label": "Dienstkonto (DN)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Auth.Ad.BindPasswordEnv",
+      "type": "string",
+      "label": "Umgebungsvariable mit dem Kennwort des Dienstkontos",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "BIBLIOTHEK_AD_PASSWORD"
+     },
+     {
+      "path": "Auth.Ad.AdminGroupDn",
+      "type": "string",
+      "label": "AD-Gruppe der Schulträger-Administration (DN)",
+      "help": "Weitere Administratoren verwalten Sie unter „Administratoren“.",
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Auth.Ad.AdminUsers",
+      "type": "list",
+      "label": "Feste Schulträger-Administratoren (Anmeldenamen)",
+      "help": "Ein Anmeldename je Zeile.",
+      "restart": false,
+      "readonly": false,
+      "value": []
+     },
+     {
+      "path": "Auth.Ad.AdminGroupMaxMembers",
+      "type": "int",
+      "label": "Höchstzahl Mitglieder einer Administratoren-Gruppe",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 1000,
+      "value": 50
+     },
+     {
+      "path": "Auth.Ad.BrowseRoots",
+      "type": "list",
+      "label": "Zusätzliche OUs für den Verzeichnis-Browser der Bibliotheksadmins",
+      "help": "Ein DN je Zeile, z. B. eine gemeinsame Gruppen-OU.",
+      "restart": false,
+      "readonly": false,
+      "value": []
+     },
+     {
+      "path": "Auth.Ad.SyncIntervalMinutes",
+      "type": "int",
+      "label": "AD-Abgleich alle … Minuten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 1440,
+      "value": 60
+     },
+     {
+      "path": "Auth.Ad.TimeoutSeconds",
+      "type": "int",
+      "label": "Zeitlimit je Anfrage (Sekunden)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 120,
+      "value": 10
+     },
+     {
+      "path": "Auth.Ad.Cleanup.Enabled",
+      "type": "bool",
+      "label": "Konten, die im AD fehlen, automatisch löschen (nie mit offenen Ausleihen)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Auth.Ad.Cleanup.GraceDays",
+      "type": "int",
+      "label": "Karenzzeit bis zum Löschen (Tage)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 365,
+      "value": 7
+     },
+     {
+      "path": "Auth.Ad.Cleanup.MaxRemovalPercent",
+      "type": "int",
+      "label": "Schutzgrenze: höchstens … % der Konten auf einmal",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 100,
+      "value": 25
+     }
+    ]
+   },
+   {
+    "id": "mail",
+    "title": "E-Mail",
+    "note": "Das Kennwort des SMTP-Kontos steht in der Umgebungsdatei (Name der Variablen unten).",
+    "fields": [
+     {
+      "path": "Mail.Mode",
+      "type": "enum",
+      "label": "Versand",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "Off",
+        "label": "aus"
+       },
+       {
+        "value": "Smtp",
+        "label": "über einen SMTP-Server"
+       },
+       {
+        "value": "Pickup",
+        "label": "als Dateien in einen Ordner (zum Ausprobieren)"
+       }
+      ],
+      "value": "Off"
+     },
+     {
+      "path": "Mail.Host",
+      "type": "string",
+      "label": "SMTP-Server",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Mail.Port",
+      "type": "int",
+      "label": "Port",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 65535,
+      "value": 587
+     },
+     {
+      "path": "Mail.Security",
+      "type": "enum",
+      "label": "Verschlüsselung",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "StartTls",
+        "label": "STARTTLS (empfohlen, Port 587)"
+       },
+       {
+        "value": "None",
+        "label": "keine"
+       }
+      ],
+      "value": "StartTls"
+     },
+     {
+      "path": "Mail.User",
+      "type": "string",
+      "label": "Benutzer (leer = ohne Anmeldung)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Mail.PasswordEnv",
+      "type": "string",
+      "label": "Umgebungsvariable mit dem Kennwort",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "BIBLIOTHEK_SMTP_PASSWORD"
+     },
+     {
+      "path": "Mail.From",
+      "type": "string",
+      "label": "Absenderadresse",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Mail.FromName",
+      "type": "string",
+      "label": "Absendername",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "Bibliothek"
+     },
+     {
+      "path": "Mail.ReplyTo",
+      "type": "string",
+      "label": "Antwortadresse (optional)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Mail.BaseUrl",
+      "type": "string",
+      "label": "Adresse von S.A.M. für Links in den Mails",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Mail.PickupDirectory",
+      "type": "string",
+      "label": "Ordner für Mail-Dateien (Versand „Pickup“)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "mail-out"
+     },
+     {
+      "path": "Mail.DailyRunHour",
+      "type": "int",
+      "label": "Erinnerungen täglich ab … Uhr",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 23,
+      "value": 7
+     },
+     {
+      "path": "Mail.MaxAttempts",
+      "type": "int",
+      "label": "Versuche je Mail",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 20,
+      "value": 5
+     },
+     {
+      "path": "Mail.BatchSize",
+      "type": "int",
+      "label": "Mails je Durchgang",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 500,
+      "value": 40
+     },
+     {
+      "path": "Mail.KeepDays",
+      "type": "int",
+      "label": "Versandprotokoll aufbewahren (Tage)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 3650,
+      "value": 60
+     },
+     {
+      "path": "Mail.TimeoutSeconds",
+      "type": "int",
+      "label": "Zeitlimit je Verbindung (Sekunden)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 300,
+      "value": 20
+     }
+    ]
+   },
+   {
+    "id": "backup",
+    "title": "Sicherung",
+    "note": "Zeitplan und Speicherort der automatischen Sicherung stellen Sie auf der Seite „Sicherung“ ein; hier stehen die Grundeinstellungen.",
+    "fields": [
+     {
+      "path": "Backup.DefaultPath",
+      "type": "string",
+      "label": "Speicherpfad, solange auf der Seite „Sicherung“ keiner gesetzt ist",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Backup.PgDumpPath",
+      "type": "string",
+      "label": "Ordner oder Datei von pg_dump (leer = im Suchpfad)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Backup.AllowedRoots",
+      "type": "list",
+      "label": "Erlaubte Speicherorte",
+      "help": "Ein Ordner je Zeile; leer = keine Einschränkung.",
+      "restart": false,
+      "readonly": false,
+      "value": []
+     },
+     {
+      "path": "Backup.TimeoutMinutes",
+      "type": "int",
+      "label": "Abbruch von pg_dump nach … Minuten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 1440,
+      "value": 120
+     },
+     {
+      "path": "Backup.RetryMinutes",
+      "type": "int",
+      "label": "Wiederholung nach Fehlschlag nach … Minuten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 1440,
+      "value": 60
+     },
+     {
+      "path": "Backup.MaxRetries",
+      "type": "int",
+      "label": "Wiederholungen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 10,
+      "value": 3
+     }
+    ]
+   },
+   {
+    "id": "branding",
+    "title": "Erscheinungsbild",
+    "note": "Farbe und Logo der einzelnen Schulen stellen Sie unter „Schulen“ ein.",
+    "fields": [
+     {
+      "path": "Branding.Title",
+      "type": "string",
+      "label": "Zusätzliche Zeile auf der Anmeldeseite (z. B. Name des Schulträgers)",
+      "help": "„S.A.M.“ (Vorgabe) zeigt keine zusätzliche Zeile.",
+      "restart": false,
+      "readonly": false,
+      "value": "S.A.M."
+     },
+     {
+      "path": "Branding.Subtitle",
+      "type": "string",
+      "label": "Untertitel (Anmeldeseite, Browser-Tab)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Branding.LogoFile",
+      "type": "string",
+      "label": "Logo des Schulträgers (Dateipfad auf dem Server)",
+      "help": ".svg, .png, .jpg oder .webp, höchstens 512 KB; ersetzt das Buch-Symbol in Kopfzeile und Anmeldeseite. Relativ = zum Programmordner.",
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     }
+    ]
+   },
+   {
+    "id": "library",
+    "title": "Ausleihe und Bestand",
+    "note": null,
+    "fields": [
+     {
+      "path": "Library.InventoryPrefix",
+      "type": "string",
+      "label": "Präfix fortlaufender Inventarnummern (ohne Muster)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "INV-"
+     },
+     {
+      "path": "Library.InventoryDigits",
+      "type": "int",
+      "label": "Stellen fortlaufender Inventarnummern",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 12,
+      "value": 7
+     },
+     {
+      "path": "Library.CrossTenantCatalog",
+      "type": "bool",
+      "label": "Schulübergreifender Katalog (Stöbern zeigt die Bestände aller Schulen)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": false
+     },
+     {
+      "path": "Library.AllowSelfRenewal",
+      "type": "bool",
+      "label": "Schülerinnen und Schüler dürfen Bücher, Zeitschriften und CDs selbst verlängern",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.MaxOpenReservationsPerUser",
+      "type": "int",
+      "label": "Offene Vormerkungen je Person",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 100,
+      "value": 5
+     },
+     {
+      "path": "Library.AnonymizeReturnedLoansAfterDays",
+      "type": "int",
+      "label": "Namen in zurückgegebenen Ausleihen entfernen nach … Tagen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 3650,
+      "value": 365
+     },
+     {
+      "path": "Library.AuditRetentionDays",
+      "type": "int",
+      "label": "Protokoll aufbewahren (Tage)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 30,
+      "max": 3650,
+      "value": 730
+     },
+     {
+      "path": "Library.MaxImportRows",
+      "type": "int",
+      "label": "Höchstzahl Zeilen je Import (CSV, Excel)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 10,
+      "max": 100000,
+      "value": 5000
+     },
+     {
+      "path": "Library.ImageFormat.Width",
+      "type": "int",
+      "label": "Bildbreite (Pixel)",
+      "help": "Alle gespeicherten Bilder haben diese Größe; vorhandene Bilder bleiben unverändert.",
+      "restart": false,
+      "readonly": false,
+      "min": 100,
+      "max": 2000,
+      "value": 400
+     },
+     {
+      "path": "Library.ImageFormat.Height",
+      "type": "int",
+      "label": "Bildhöhe (Pixel)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 100,
+      "max": 3000,
+      "value": 600
+     },
+     {
+      "path": "Library.ImageFormat.Quality",
+      "type": "int",
+      "label": "JPEG-Qualität (%)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 40,
+      "max": 100,
+      "value": 85
+     },
+     {
+      "path": "Library.ImageFormat.AutoNormalize",
+      "type": "bool",
+      "label": "Bilder in den Metadaten automatisch auf die Standardgröße bringen",
+      "help": "Beim Anmelden eines Schulträger-Administrators rechnet der Browser Bilder, die nicht die Standardgröße haben (Cover-Lauf, Abgleich, ältere Bilder), im Hintergrund um. Die Seite muss dabei geöffnet bleiben.",
+      "restart": false,
+      "readonly": false,
+      "value": true
+     }
+    ]
+   },
+   {
+    "id": "booking",
+    "title": "Kalender und Reservierung",
+    "note": null,
+    "fields": [
+     {
+      "path": "Library.Booking.DayStart",
+      "type": "time",
+      "label": "Tagesbeginn (HH:MM)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "07:30"
+     },
+     {
+      "path": "Library.Booking.DayEnd",
+      "type": "time",
+      "label": "Tagesende (HH:MM)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "17:30"
+     },
+     {
+      "path": "Library.Booking.SlotMinutes",
+      "type": "int",
+      "label": "Raster (Minuten)",
+      "help": "Muss 24 Stunden ohne Rest teilen (z. B. 10, 15, 20, 30, 60); Tagesbeginn und -ende müssen dazu passen.",
+      "restart": false,
+      "readonly": false,
+      "min": 5,
+      "max": 120,
+      "value": 15
+     },
+     {
+      "path": "Library.Booking.MaxAdvanceDays",
+      "type": "int",
+      "label": "Reservierung höchstens … Tage im Voraus",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 730,
+      "value": 270
+     },
+     {
+      "path": "Library.Booking.MaxHours",
+      "type": "int",
+      "label": "Längste Reservierung (Stunden)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 24,
+      "value": 10
+     },
+     {
+      "path": "Library.Booking.KeepDays",
+      "type": "int",
+      "label": "Vergangene Reservierungen aufbewahren (Tage)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 3650,
+      "value": 180
+     }
+    ]
+   },
+   {
+    "id": "metadata",
+    "title": "Katalogdaten: Zwischenspeicher, Bestätigung, Abgleich",
+    "note": "Die Quellen selbst (Bibliotheksverbünde, Z39.50, Open Library, Google Books, Bilder) richten Sie unter „Datenquellen“ ein.",
+    "fields": [
+     {
+      "path": "Library.Metadata.Cache.Enabled",
+      "type": "bool",
+      "label": "Zwischenspeicher für abgerufene Katalogdaten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Cache.TtlDays",
+      "type": "int",
+      "label": "Zwischenspeicher: Sätze ohne Exemplar verfallen nach … Tagen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 3650,
+      "value": 180
+     },
+     {
+      "path": "Library.Metadata.Cache.MaxEntries",
+      "type": "int",
+      "label": "Zwischenspeicher: höchstens … Sätze",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 100,
+      "max": 1000000,
+      "value": 50000
+     },
+     {
+      "path": "Library.Metadata.Cache.ServeStale",
+      "type": "bool",
+      "label": "Zwischenspeicher: abgelaufene Daten nutzen, wenn die Quelle nicht antwortet",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Review.Enabled",
+      "type": "bool",
+      "label": "Änderungen an gemeinsamen Katalogdaten müssen andere Schulen bestätigen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Review.ExpireDays",
+      "type": "int",
+      "label": "Offene Änderungsvorschläge verfallen nach … Tagen (0 = nie)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 3650,
+      "value": 90
+     },
+     {
+      "path": "Library.Metadata.Sync.Enabled",
+      "type": "bool",
+      "label": "Metadaten-Manager: nächtlicher Abgleich mit den Katalogquellen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Sync.IntervalDays",
+      "type": "int",
+      "label": "Abgleich je Titel höchstens alle … Tage",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 3650,
+      "value": 90
+     },
+     {
+      "path": "Library.Metadata.Sync.MaxPerRun",
+      "type": "int",
+      "label": "Titel je nächtlichem Lauf",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 2000,
+      "value": 100
+     },
+     {
+      "path": "Library.Metadata.Sync.RunHour",
+      "type": "int",
+      "label": "Nächtlicher Lauf ab … Uhr",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 0,
+      "max": 23,
+      "value": 3
+     },
+     {
+      "path": "Library.Metadata.Sync.AdminVotesForSchools",
+      "type": "bool",
+      "label": "Schulträger darf für eine Schule bestätigen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "src-general",
+    "title": "Abruf von Katalogdaten",
+    "note": "Gilt für alle Katalogquellen unten (SRU, Z39.50, Open Library, Google Books).",
+    "fields": [
+     {
+      "path": "Library.Metadata.Enabled",
+      "type": "bool",
+      "label": "Katalogdaten per ISBN/EAN/ISSN abrufen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.UserAgent",
+      "type": "string",
+      "label": "Kennung mit Kontaktadresse für die Katalogdienste",
+      "help": "Open Library, MusicBrainz & Co. verlangen eine erreichbare Adresse, z. B. S.A.M./16 (+mailto:medienzentrum@stadt.example).",
+      "restart": false,
+      "readonly": false,
+      "value": "Bibliothek-Schultraeger/2.0 (+mailto:bibliothek@example.org)"
+     },
+     {
+      "path": "Library.Metadata.TimeoutSeconds",
+      "type": "int",
+      "label": "Zeitlimit je Abruf (Sekunden)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 2,
+      "max": 120,
+      "value": 12
+     },
+     {
+      "path": "Library.Metadata.MaxRecords",
+      "type": "int",
+      "label": "Treffer je Abruf",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 50,
+      "value": 10
+     },
+     {
+      "path": "Library.Metadata.RequestsPerUserPer5Min",
+      "type": "int",
+      "label": "Abrufe je Person in 5 Minuten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 1000,
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "src-list",
+    "title": "Katalogquellen und Z39.50-Schnittstellen",
+    "note": "Die Quellen werden bei einer Suche in dieser Reihenfolge befragt. Je Quelle lässt sich festlegen, für welche Grundarten sie gilt. Neue Quellen testen Sie am besten sofort mit „Verbindung testen“.",
+    "fields": [
+     {
+      "path": "Library.Metadata.Sources",
+      "type": "sources",
+      "label": "Katalogquellen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": [
+       {
+        "Id": "dnb",
+        "Label": "Deutsche Nationalbibliothek (SRU)",
+        "Protocol": "SRU",
+        "Url": "https://services.dnb.de/sru/dnb",
+        "Version": "1.1",
+        "RecordSchema": "MARC21-xml",
+        "Dialect": "dnb",
+        "Types": [
+         "book",
+         "magazine"
+        ],
+        "Enabled": true
+       },
+       {
+        "Id": "dnb-dma",
+        "Label": "DNB Musikarchiv (SRU, CDs)",
+        "Protocol": "SRU",
+        "Url": "https://services.dnb.de/sru/dnb.dma",
+        "Version": "1.1",
+        "RecordSchema": "MARC21-xml",
+        "Dialect": "dnb",
+        "Types": [
+         "cd"
+        ],
+        "Enabled": true
+       },
+       {
+        "Id": "zdb",
+        "Label": "Zeitschriftendatenbank ZDB (SRU)",
+        "Protocol": "SRU",
+        "Url": "https://services.dnb.de/sru/zdb",
+        "Version": "1.1",
+        "RecordSchema": "MARC21-xml",
+        "Dialect": "zdb",
+        "Types": [
+         "magazine"
+        ],
+        "Enabled": true
+       },
+       {
+        "Id": "k10plus",
+        "Label": "K10plus (SRU, GBV/SWB)",
+        "Protocol": "SRU",
+        "Url": "https://sru.k10plus.de/k10plus",
+        "Version": "1.1",
+        "RecordSchema": "marcxml",
+        "Dialect": "k10plus",
+        "Types": [
+         "book",
+         "magazine",
+         "cd"
+        ],
+        "Enabled": true
+       },
+       {
+        "Id": "k10plus-z3950",
+        "Label": "K10plus (Z39.50)",
+        "Protocol": "Z3950",
+        "Host": "z3950.k10plus.de",
+        "Port": 20012,
+        "Database": "k10plus",
+        "RecordSyntax": "usmarc",
+        "Encoding": "utf-8",
+        "Types": [
+         "book",
+         "magazine",
+         "cd"
+        ],
+        "Enabled": false
+       },
+       {
+        "Id": "openlibrary",
+        "Label": "Open Library",
+        "Protocol": "OpenLibrary",
+        "Types": [
+         "book"
+        ],
+        "Enabled": true
+       },
+       {
+        "Id": "googlebooks",
+        "Label": "Google Books",
+        "Protocol": "GoogleBooks",
+        "Types": [
+         "book",
+         "magazine"
+        ],
+        "Enabled": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "src-delays",
+    "title": "Abstand der Abrufe je Dienst",
+    "note": "Freie Dienste erwarten Rücksicht: Zwischen zwei Abrufen am selben Dienst (auch dessen Unterdomänen) vergeht mindestens diese Zeit. 0 = keine Pause.",
+    "fields": [
+     {
+      "path": "Library.Metadata.HostDelaysMs",
+      "type": "hostdelays",
+      "label": "Mindestabstand in Millisekunden",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": {
+       "openlibrary.org": 1100,
+       "covers.openlibrary.org": 150,
+       "musicbrainz.org": 1100,
+       "googleapis.com": 500,
+       "books.google.com": 150,
+       "coverartarchive.org": 300,
+       "archive.org": 200,
+       "media-amazon.com": 150,
+       "ssl-images-amazon.com": 150,
+       "dnb.de": 300,
+       "k10plus.de": 300
+      }
+     }
+    ]
+   },
+   {
+    "id": "covers",
+    "title": "Titelbilder (Cover-Lauf)",
+    "note": null,
+    "fields": [
+     {
+      "path": "Library.Metadata.Covers.Enabled",
+      "type": "bool",
+      "label": "Cover automatisch suchen",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Covers.Providers",
+      "type": "multi",
+      "label": "Cover-Quellen (Reihenfolge wie angehakt)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "openlibrary",
+        "label": "Open Library"
+       },
+       {
+        "value": "googlebooks",
+        "label": "Google Books"
+       },
+       {
+        "value": "musicbrainz",
+        "label": "MusicBrainz (CDs)"
+       },
+       {
+        "value": "template",
+        "label": "eigener Dienst (Vorlage)"
+       }
+      ],
+      "value": [
+       "openlibrary",
+       "googlebooks",
+       "musicbrainz",
+       "template"
+      ]
+     },
+     {
+      "path": "Library.Metadata.Covers.OpenLibrarySize",
+      "type": "enum",
+      "label": "Open Library: Größe der Titelbilder",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "S",
+        "label": "klein"
+       },
+       {
+        "value": "M",
+        "label": "mittel"
+       },
+       {
+        "value": "L",
+        "label": "groß (Vorgabe)"
+       }
+      ],
+      "value": "L"
+     },
+     {
+      "path": "Library.Metadata.Covers.GoogleBooksApiKey",
+      "type": "secret",
+      "label": "Google Books: API-Schlüssel (besser über die Umgebungsvariable)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "isSet": false
+     },
+     {
+      "path": "Library.Metadata.Covers.GoogleBooksApiKeyEnv",
+      "type": "string",
+      "label": "Umgebungsvariable mit dem Google-Books-Schlüssel (optional)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "BIBLIOTHEK_GOOGLEBOOKS_KEY"
+     },
+     {
+      "path": "Library.Metadata.Covers.TemplateUrl",
+      "type": "string",
+      "label": "Vorlage eines eigenen Cover-Dienstes",
+      "help": "z. B. https://cover.example/{isbn}.jpg",
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Library.Metadata.Covers.AllowedHosts",
+      "type": "list",
+      "label": "Zusätzlich erlaubte Bild-Hosts",
+      "help": "Ein Hostname je Zeile.",
+      "restart": false,
+      "readonly": false,
+      "value": []
+     },
+     {
+      "path": "Library.Metadata.Covers.JobMaxPerRun",
+      "type": "int",
+      "label": "Cover-Lauf: höchstens … Titel",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 5000,
+      "value": 150
+     },
+     {
+      "path": "Library.Metadata.Covers.MaxBytes",
+      "type": "int",
+      "label": "Größtes Titelbild (Byte)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 65536,
+      "max": 8388608,
+      "value": 2097152
+     }
+    ]
+   },
+   {
+    "id": "images",
+    "title": "Bildauswahl bei der Aufnahme und Bildersuche",
+    "note": "Die Google-Bildersuche braucht einen eigenen Zugang (API-Schlüssel) und ist standardmäßig aus.",
+    "fields": [
+     {
+      "path": "Library.Metadata.Images.Enabled",
+      "type": "bool",
+      "label": "Bildauswahl bei der Aufnahme",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": true
+     },
+     {
+      "path": "Library.Metadata.Images.Providers",
+      "type": "multi",
+      "label": "Quellen der Bildauswahl",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "openlibrary",
+        "label": "Open Library"
+       },
+       {
+        "value": "googlebooks",
+        "label": "Google Books"
+       },
+       {
+        "value": "amazon",
+        "label": "Amazon"
+       },
+       {
+        "value": "musicbrainz",
+        "label": "MusicBrainz"
+       },
+       {
+        "value": "template",
+        "label": "eigener Dienst"
+       },
+       {
+        "value": "google",
+        "label": "Google-Bildersuche (Schlüssel nötig)"
+       }
+      ],
+      "value": [
+       "openlibrary",
+       "googlebooks",
+       "amazon",
+       "musicbrainz",
+       "template"
+      ]
+     },
+     {
+      "path": "Library.Metadata.Images.MaxCandidates",
+      "type": "int",
+      "label": "Vorschläge je Suche",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 50,
+      "value": 16
+     },
+     {
+      "path": "Library.Metadata.Images.ThumbMaxBytes",
+      "type": "int",
+      "label": "Größte Vorschau (Byte)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 16384,
+      "max": 4194304,
+      "value": 524288
+     },
+     {
+      "path": "Library.Metadata.Images.CandidateTtlMinutes",
+      "type": "int",
+      "label": "Vorschläge gelten … Minuten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 240,
+      "value": 20
+     },
+     {
+      "path": "Library.Metadata.Images.AllowHttp",
+      "type": "bool",
+      "label": "Auch unverschlüsselte Bildadressen (http) erlauben",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": false
+     },
+     {
+      "path": "Library.Metadata.Images.AllowPrivateHosts",
+      "type": "bool",
+      "label": "Bildadressen im lokalen Netz erlauben (nur für Tests)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": false
+     },
+     {
+      "path": "Library.Metadata.Images.Google.Enabled",
+      "type": "bool",
+      "label": "Google-Bildersuche einschalten",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": false
+     },
+     {
+      "path": "Library.Metadata.Images.Google.ApiKey",
+      "type": "secret",
+      "label": "Google: API-Schlüssel (besser über die Umgebungsvariable)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "isSet": false
+     },
+     {
+      "path": "Library.Metadata.Images.Google.ApiKeyEnv",
+      "type": "string",
+      "label": "Google: Umgebungsvariable mit dem API-Schlüssel",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "BIBLIOTHEK_GOOGLE_CSE_KEY"
+     },
+     {
+      "path": "Library.Metadata.Images.Google.Cx",
+      "type": "string",
+      "label": "Google: Suchmaschinen-ID (cx)",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": ""
+     },
+     {
+      "path": "Library.Metadata.Images.Google.CxEnv",
+      "type": "string",
+      "label": "Google: Umgebungsvariable mit der Suchmaschinen-ID",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "value": "BIBLIOTHEK_GOOGLE_CSE_CX"
+     },
+     {
+      "path": "Library.Metadata.Images.Google.Num",
+      "type": "int",
+      "label": "Google: Treffer je Suche",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "min": 1,
+      "max": 10,
+      "value": 8
+     },
+     {
+      "path": "Library.Metadata.Images.Google.Safe",
+      "type": "enum",
+      "label": "Google: SafeSearch",
+      "help": null,
+      "restart": false,
+      "readonly": false,
+      "options": [
+       {
+        "value": "active",
+        "label": "an"
+       },
+       {
+        "value": "off",
+        "label": "aus"
+       }
+      ],
+      "value": "active"
+     }
+    ]
+   }
+  ]
+ },
+ "frontend": [
+  {
+   "method": "GET",
+   "path": "/api/kinds",
+   "route": "Invoke-ApiKinds",
+   "source": "/api/kinds"
+  },
+  {
+   "method": "GET",
+   "path": "/api/categories",
+   "route": "Invoke-ApiCategories",
+   "source": "/api/categories"
+  },
+  {
+   "method": "GET",
+   "path": "/api/groups",
+   "route": "Invoke-ApiGroups",
+   "source": "/api/groups"
+  },
+  {
+   "method": "GET",
+   "path": "/api/label-layouts",
+   "route": "Invoke-ApiLabelLayouts",
+   "source": "/api/label-layouts"
+  },
+  {
+   "method": "POST",
+   "path": "/api/login",
+   "route": "Invoke-ApiLogin",
+   "source": "/api/login"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rescue/hint",
+   "route": "Invoke-ApiRescueHint",
+   "source": "/api/rescue/hint"
+  },
+  {
+   "method": "GET",
+   "path": "/api/ad/status",
+   "route": "Invoke-ApiAdPublicStatus",
+   "source": "/api/ad/status"
+  },
+  {
+   "method": "POST",
+   "path": "/api/my/password",
+   "route": "Invoke-ApiMyPassword",
+   "source": "/api/my/password"
+  },
+  {
+   "method": "POST",
+   "path": "/api/setup/password",
+   "route": "Invoke-ApiSetupPassword",
+   "source": "/api/setup/password"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/health/check",
+   "route": "Invoke-ApiAdHealthCheck",
+   "source": "/api/admin/ad/health/check"
+  },
+  {
+   "method": "GET",
+   "path": "/api/ad/health",
+   "route": "Invoke-ApiAdHealth",
+   "source": "/api/ad/health"
+  },
+  {
+   "method": "POST",
+   "path": "/api/rescue/end",
+   "route": "Invoke-ApiRescueEnd",
+   "source": "/api/rescue/end"
+  },
+  {
+   "method": "POST",
+   "path": "/api/setup/close",
+   "route": "Invoke-ApiSetupClose",
+   "source": "/api/setup/close"
+  },
+  {
+   "method": "GET",
+   "path": "/api/guest",
+   "route": "Invoke-ApiGuest",
+   "source": "/api/guest"
+  },
+  {
+   "method": "POST",
+   "path": "/api/session/tenant",
+   "route": "Invoke-ApiSetTenant",
+   "source": "/api/session/tenant"
+  },
+  {
+   "method": "POST",
+   "path": "/api/logout",
+   "route": "Invoke-ApiLogout",
+   "source": "/api/logout"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/suggest",
+   "route": "Invoke-ApiBrowseSuggest",
+   "source": "/api/browse/suggest"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse",
+   "route": "Invoke-ApiBrowse",
+   "source": "/api/browse"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/search",
+   "route": "Invoke-ApiBrowseSearch",
+   "source": "/api/browse/search"
+  },
+  {
+   "method": "GET",
+   "path": "/api/catalog/INV-0000001",
+   "route": "Invoke-ApiCatalogItem",
+   "source": "/api/catalog/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browse/similar/INV-0000001",
+   "route": "Invoke-ApiBrowseSimilar",
+   "source": "/api/browse/similar/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/reservations",
+   "route": "Invoke-ApiReservationCreate",
+   "source": "/api/reservations"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/set-check",
+   "route": "Invoke-ApiBookingSetCheck",
+   "source": "/api/bookings/set-check"
+  },
+  {
+   "method": "POST",
+   "path": "/api/bookings",
+   "route": "Invoke-ApiBookingCreate",
+   "source": "/api/bookings"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/bookings/1",
+   "route": "Invoke-ApiBookingCancel",
+   "source": "/api/bookings/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/items",
+   "route": "Invoke-ApiBookingItems",
+   "source": "/api/bookings/items"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings",
+   "route": "Invoke-ApiBookings",
+   "source": "/api/bookings"
+  },
+  {
+   "method": "GET",
+   "path": "/api/bookings/mine",
+   "route": "Invoke-ApiBookingsMine",
+   "source": "/api/bookings/mine"
+  },
+  {
+   "method": "GET",
+   "path": "/api/my/loans",
+   "route": "Invoke-ApiMyLoans",
+   "source": "/api/my/loans"
+  },
+  {
+   "method": "POST",
+   "path": "/api/my/loans/1/renew",
+   "route": "Invoke-ApiMyRenew",
+   "source": "/api/my/loans/…/renew"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/reservations/1",
+   "route": "Invoke-ApiReservationCancel",
+   "source": "/api/reservations/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dashboard",
+   "route": "Invoke-ApiDashboard",
+   "source": "/api/dashboard"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/search",
+   "route": "Invoke-ApiUsersSearch",
+   "source": "/api/users/search"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/return",
+   "route": "Invoke-ApiLoanReturn",
+   "source": "/api/loans/return"
+  },
+  {
+   "method": "GET",
+   "path": "/api/groups/1",
+   "route": "Invoke-ApiGroupGet",
+   "source": "/api/groups/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/1/lend",
+   "route": "Invoke-ApiGroupLend",
+   "source": "/api/groups/…/lend"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/return-many",
+   "route": "Invoke-ApiLoansReturnMany",
+   "source": "/api/loans/return-many"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/renew-many",
+   "route": "Invoke-ApiLoansRenewMany",
+   "source": "/api/loans/renew-many"
+  },
+  {
+   "method": "GET",
+   "path": "/api/lookup/INV-0000001",
+   "route": "Invoke-ApiLookup",
+   "source": "/api/lookup/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/1/renew",
+   "route": "Invoke-ApiLoanRenew",
+   "source": "/api/loans/…/renew"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans",
+   "route": "Invoke-ApiLoanCreate",
+   "source": "/api/loans"
+  },
+  {
+   "method": "POST",
+   "path": "/api/images",
+   "route": "Invoke-ApiImageUpload",
+   "source": "/api/images"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/INV-0000001/damages",
+   "route": "Invoke-ApiItemDamages",
+   "source": "/api/items/…/damages"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/items/INV-0000001/damages",
+   "route": "Invoke-ApiItemDamagesSet",
+   "source": "/api/items/…/damages"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/preview",
+   "route": "Invoke-ApiInvPreview",
+   "source": "/api/inventory/preview"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/series",
+   "route": "Invoke-ApiInvSeries",
+   "source": "/api/inventory/series"
+  },
+  {
+   "method": "GET",
+   "path": "/api/damage-types",
+   "route": "Invoke-ApiDamageTypes",
+   "source": "/api/damage-types"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/search",
+   "route": "Invoke-ApiMetaSearch",
+   "source": "/api/meta/search"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/cover",
+   "route": "Invoke-ApiMetaCover",
+   "source": "/api/meta/cover"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/image-candidates",
+   "route": "Invoke-ApiImageCandidates",
+   "source": "/api/meta/image-candidates"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/image-pick",
+   "route": "Invoke-ApiImagePick",
+   "source": "/api/meta/image-pick"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sources",
+   "route": "Invoke-ApiMetaSources",
+   "source": "/api/meta/sources"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items",
+   "route": "Invoke-ApiItemCreate",
+   "source": "/api/items"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/items/INV-0000001",
+   "route": "Invoke-ApiItemUpdate",
+   "source": "/api/items/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/INV-0000001/history",
+   "route": "Invoke-ApiItemHistory",
+   "source": "/api/items/…/history"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/import",
+   "route": "Invoke-ApiItemsImport",
+   "source": "/api/items/import"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/category",
+   "route": "Invoke-ApiItemsCategory",
+   "source": "/api/items/category"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/delete",
+   "route": "Invoke-ApiItemsDelete",
+   "source": "/api/items/delete"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/flags",
+   "route": "Invoke-ApiItemsFlags",
+   "source": "/api/items/flags"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups",
+   "route": "Invoke-ApiGroupCreate",
+   "source": "/api/groups"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/1/members",
+   "route": "Invoke-ApiGroupMembersAdd",
+   "source": "/api/groups/…/members"
+  },
+  {
+   "method": "POST",
+   "path": "/api/covers/job",
+   "route": "Invoke-ApiCoverJobStart",
+   "source": "/api/covers/job"
+  },
+  {
+   "method": "GET",
+   "path": "/api/covers/job",
+   "route": "Invoke-ApiCoverJobStatus",
+   "source": "/api/covers/job"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items",
+   "route": "Invoke-ApiItems",
+   "source": "/api/items"
+  },
+  {
+   "method": "GET",
+   "path": "/api/loans/batch/01234567-89ab-cdef-0123-456789abcdef",
+   "route": "Invoke-ApiLoanBatch",
+   "source": "/api/loans/batch/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/loans",
+   "route": "Invoke-ApiLoans",
+   "source": "/api/loans"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reservations",
+   "route": "Invoke-ApiReservations",
+   "source": "/api/reservations"
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/INV-0000001/transfer",
+   "route": "Invoke-ApiItemTransfer",
+   "source": "/api/items/…/transfer"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/groups/1",
+   "route": "Invoke-ApiGroupDelete",
+   "source": "/api/groups/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/groups/1/members/remove",
+   "route": "Invoke-ApiGroupMembersRemove",
+   "source": "/api/groups/…/members/remove"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/groups/1",
+   "route": "Invoke-ApiGroupUpdate",
+   "source": "/api/groups/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/categories",
+   "route": "Invoke-ApiCategoryCreate",
+   "source": "/api/categories"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/categories/1",
+   "route": "Invoke-ApiCategoryUpdate",
+   "source": "/api/categories/…"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/categories/1",
+   "route": "Invoke-ApiCategoryDelete",
+   "source": "/api/categories/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/damage-types",
+   "route": "Invoke-ApiDamageTypeCreate",
+   "source": "/api/damage-types"
+  },
+  {
+   "method": "POST",
+   "path": "/api/damage-types/defaults",
+   "route": "Invoke-ApiDamageTypeDefaults",
+   "source": "/api/damage-types/defaults"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/damage-types/1",
+   "route": "Invoke-ApiDamageTypeUpdate",
+   "source": "/api/damage-types/…"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/damage-types/1",
+   "route": "Invoke-ApiDamageTypeDelete",
+   "source": "/api/damage-types/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/changes/count",
+   "route": "Invoke-ApiMetaChangesCount",
+   "source": "/api/meta/changes/count"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/changes/1/approve",
+   "route": "Invoke-ApiMetaChangeApprove",
+   "source": "/api/meta/changes/…/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/changes/1/withdraw",
+   "route": "Invoke-ApiMetaChangeWithdraw",
+   "source": "/api/meta/changes/…/withdraw"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/changes",
+   "route": "Invoke-ApiMetaChanges",
+   "source": "/api/meta/changes"
+  },
+  {
+   "method": "GET",
+   "path": "/api/images/todo",
+   "route": "Invoke-ApiImageNormalizeList",
+   "source": "/api/images/todo"
+  },
+  {
+   "method": "POST",
+   "path": "/api/images/1/normalize",
+   "route": "Invoke-ApiImageNormalize",
+   "source": "/api/images/…/normalize"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/meta-cache",
+   "route": "Invoke-ApiMetaCacheClear",
+   "source": "/api/admin/meta-cache"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/meta-cache",
+   "route": "Invoke-ApiMetaCacheStatus",
+   "source": "/api/admin/meta-cache"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/covers/status",
+   "route": "Invoke-ApiMetaCoverStatus",
+   "source": "/api/meta/covers/status"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/covers/set",
+   "route": "Invoke-ApiMetaCoverSet",
+   "source": "/api/meta/covers/set"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/covers",
+   "route": "Invoke-ApiMetaCoverList",
+   "source": "/api/meta/covers"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sync/status",
+   "route": "Invoke-ApiMetaSyncStatus",
+   "source": "/api/meta/sync/status"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/run",
+   "route": "Invoke-ApiMetaSyncRun",
+   "source": "/api/meta/sync/run"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/check",
+   "route": "Invoke-ApiMetaSyncCheck",
+   "source": "/api/meta/sync/check"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/propose",
+   "route": "Invoke-ApiMetaSyncPropose",
+   "source": "/api/meta/sync/propose"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meta/sync/dismiss",
+   "route": "Invoke-ApiMetaSyncDismiss",
+   "source": "/api/meta/sync/dismiss"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/sync",
+   "route": "Invoke-ApiMetaSyncList",
+   "source": "/api/meta/sync"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup/status",
+   "route": "Invoke-ApiBackupStatus",
+   "source": "/api/admin/backup/status"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup",
+   "route": "Invoke-ApiBackup",
+   "source": "/api/admin/backup"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/run",
+   "route": "Invoke-ApiBackupRun",
+   "source": "/api/admin/backup/run"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/check",
+   "route": "Invoke-ApiBackupCheck",
+   "source": "/api/admin/backup/check"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/backup",
+   "route": "Invoke-ApiBackupSave",
+   "source": "/api/admin/backup"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/backup/files/bibliothek-20261201-020000/verify",
+   "route": "Invoke-ApiBackupFileVerify",
+   "source": "/api/admin/backup/files/…/verify"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/backup/files/bibliothek-20261201-020000",
+   "route": "Invoke-ApiBackupFileDelete",
+   "source": "/api/admin/backup/files/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school/status",
+   "route": "Invoke-ApiSchoolBackupStatus",
+   "source": "/api/backup/school/status"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school",
+   "route": "Invoke-ApiSchoolBackup",
+   "source": "/api/backup/school"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/preview",
+   "route": "Invoke-ApiSchoolRevisionPreview",
+   "source": "/api/backup/school/revisions/…/preview"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/restore",
+   "route": "Invoke-ApiSchoolRevisionRestore",
+   "source": "/api/backup/school/revisions/…/restore"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/run",
+   "route": "Invoke-ApiSchoolBackupRun",
+   "source": "/api/backup/school/run"
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/verify",
+   "route": "Invoke-ApiSchoolRevisionVerify",
+   "source": "/api/backup/school/revisions/…/verify"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000",
+   "route": "Invoke-ApiSchoolRevisionDelete",
+   "source": "/api/backup/school/revisions/…"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/backup/school",
+   "route": "Invoke-ApiSchoolBackupSave",
+   "source": "/api/backup/school"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/users",
+   "route": "Invoke-ApiPermUsers",
+   "source": "/api/perms/users"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/perms/subject",
+   "route": "Invoke-ApiPermSet",
+   "source": "/api/perms/subject"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/groups",
+   "route": "Invoke-ApiPermGroups",
+   "source": "/api/perms/groups"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/groups/1",
+   "route": "Invoke-ApiPermGroupGet",
+   "source": "/api/perms/groups/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/overview",
+   "route": "Invoke-ApiPermOverview",
+   "source": "/api/perms/overview"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups/1/members/remove",
+   "route": "Invoke-ApiPermGroupMembersRemove",
+   "source": "/api/perms/groups/…/members/remove"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups/1/members",
+   "route": "Invoke-ApiPermGroupMembersAdd",
+   "source": "/api/perms/groups/…/members"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/perms/groups/1",
+   "route": "Invoke-ApiPermGroupUpdate",
+   "source": "/api/perms/groups/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/catalog",
+   "route": "Invoke-ApiPermCatalog",
+   "source": "/api/perms/catalog"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/perms/groups/1",
+   "route": "Invoke-ApiPermGroupDelete",
+   "source": "/api/perms/groups/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/perms/groups",
+   "route": "Invoke-ApiPermGroupCreate",
+   "source": "/api/perms/groups"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/effective",
+   "route": "Invoke-ApiPermEffective",
+   "source": "/api/perms/effective"
+  },
+  {
+   "method": "GET",
+   "path": "/api/inventory/patterns",
+   "route": "Invoke-ApiInvPatterns",
+   "source": "/api/inventory/patterns"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/inventory-patterns",
+   "route": "Invoke-ApiInvPatternsSave",
+   "source": "/api/admin/inventory-patterns"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/inventory-series",
+   "route": "Invoke-ApiInvSeriesCreate",
+   "source": "/api/admin/inventory-series"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/inventory-series/1",
+   "route": "Invoke-ApiInvSeriesUpdate",
+   "source": "/api/admin/inventory-series/…"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/inventory-series/1",
+   "route": "Invoke-ApiInvSeriesDelete",
+   "source": "/api/admin/inventory-series/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/kinds",
+   "route": "Invoke-ApiKindCreate",
+   "source": "/api/admin/kinds"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/kinds/testkonto",
+   "route": "Invoke-ApiKindUpdate",
+   "source": "/api/admin/kinds/…"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/kinds/testkonto",
+   "route": "Invoke-ApiKindDelete",
+   "source": "/api/admin/kinds/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/label-layouts/1/default",
+   "route": "Invoke-ApiLabelLayoutDefault",
+   "source": "/api/admin/label-layouts/…/default"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/label-layouts/1",
+   "route": "Invoke-ApiLabelLayoutDelete",
+   "source": "/api/admin/label-layouts/…"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/label-layouts/1",
+   "route": "Invoke-ApiLabelLayoutUpdate",
+   "source": "/api/admin/label-layouts/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/label-layouts",
+   "route": "Invoke-ApiLabelLayoutCreate",
+   "source": "/api/admin/label-layouts"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/tenants/0123456789abcdef0123456789abcdef/logo",
+   "route": "Invoke-ApiTenantLogoSet",
+   "source": "/api/admin/tenants/…/logo"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/tenants/0123456789abcdef0123456789abcdef/logo",
+   "route": "Invoke-ApiTenantLogoDelete",
+   "source": "/api/admin/tenants/…/logo"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/tenants",
+   "route": "Invoke-ApiTenantCreate",
+   "source": "/api/admin/tenants"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/tenants/0123456789abcdef0123456789abcdef",
+   "route": "Invoke-ApiTenantUpdate",
+   "source": "/api/admin/tenants/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/tenants",
+   "route": "Invoke-ApiTenants",
+   "source": "/api/admin/tenants"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/stats",
+   "route": "Invoke-ApiAdminStats",
+   "source": "/api/admin/stats"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/sync",
+   "route": "Invoke-ApiSyncStatus",
+   "source": "/api/admin/sync"
+  },
+  {
+   "method": "GET",
+   "path": "/api/me",
+   "route": "Invoke-ApiMe",
+   "source": "/api/me"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/sync",
+   "route": "Invoke-ApiSyncStart",
+   "source": "/api/admin/sync"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/sources/test",
+   "route": "Invoke-ApiSourceTest",
+   "source": "/api/admin/sources/test"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/servers/test",
+   "route": "Invoke-ApiAdServerTest",
+   "source": "/api/admin/ad/servers/test"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/ad/servers",
+   "route": "Invoke-ApiAdServers",
+   "source": "/api/admin/ad/servers"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/ad/servers/reset",
+   "route": "Invoke-ApiAdServerReset",
+   "source": "/api/admin/ad/servers/reset"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/settings",
+   "route": "Invoke-ApiSettings",
+   "source": "/api/admin/settings"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/settings",
+   "route": "Invoke-ApiSettingsSave",
+   "source": "/api/admin/settings"
+  },
+  {
+   "method": "GET",
+   "path": "/api/branding",
+   "route": "Invoke-ApiBranding",
+   "source": "/api/branding"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/device-import",
+   "route": "Invoke-ApiDeviceImport",
+   "source": "/api/admin/device-import"
+  },
+  {
+   "method": "GET",
+   "path": "/api/setup",
+   "route": "Invoke-ApiSetupStatus",
+   "source": "/api/setup"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/admins",
+   "route": "Invoke-ApiAdminList",
+   "source": "/api/admin/admins"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/admins/1",
+   "route": "Invoke-ApiAdminRemove",
+   "source": "/api/admin/admins/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/admins/search",
+   "route": "Invoke-ApiAdminSearch",
+   "source": "/api/admin/admins/search"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/admins",
+   "route": "Invoke-ApiAdminAdd",
+   "source": "/api/admin/admins"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/accounts",
+   "route": "Invoke-ApiLocalAccounts",
+   "source": "/api/admin/accounts"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/accounts",
+   "route": "Invoke-ApiLocalAccountCreate",
+   "source": "/api/admin/accounts"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/accounts/0123456789abcdef0123456789abcdef",
+   "route": "Invoke-ApiLocalAccountUpdate",
+   "source": "/api/admin/accounts/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/accounts/0123456789abcdef0123456789abcdef/password",
+   "route": "Invoke-ApiLocalAccountPassword",
+   "source": "/api/admin/accounts/…/password"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/accounts/0123456789abcdef0123456789abcdef",
+   "route": "Invoke-ApiLocalAccountDelete",
+   "source": "/api/admin/accounts/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/audit",
+   "route": "Invoke-ApiAudit",
+   "source": "/api/admin/audit"
+  },
+  {
+   "method": "GET",
+   "path": "/api/school/guest",
+   "route": "Invoke-ApiSchoolGuest",
+   "source": "/api/school/guest"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/school/guest",
+   "route": "Invoke-ApiSchoolGuestSave",
+   "source": "/api/school/guest"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/mail/settings",
+   "route": "Invoke-ApiMailSettingsSave",
+   "source": "/api/mail/settings"
+  },
+  {
+   "method": "POST",
+   "path": "/api/mail/test",
+   "route": "Invoke-ApiMailTest",
+   "source": "/api/mail/test"
+  },
+  {
+   "method": "GET",
+   "path": "/api/mail/settings",
+   "route": "Invoke-ApiMailSettings",
+   "source": "/api/mail/settings"
+  },
+  {
+   "method": "GET",
+   "path": "/api/mail/outbox",
+   "route": "Invoke-ApiMailOutbox",
+   "source": "/api/mail/outbox"
+  },
+  {
+   "method": "POST",
+   "path": "/api/mail/outbox/1/retry",
+   "route": "Invoke-ApiMailOutboxAction",
+   "source": "/api/mail/outbox/…/…"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/users/INV-0000001",
+   "route": "Invoke-ApiUserUpdate",
+   "source": "/api/users/…"
+  },
+  {
+   "method": "POST",
+   "path": "/api/users/mail-import",
+   "route": "Invoke-ApiUsersMailImport",
+   "source": "/api/users/mail-import"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/INV-0000001/loans",
+   "route": "Invoke-ApiUserLoans",
+   "source": "/api/users/…/loans"
+  },
+  {
+   "method": "POST",
+   "path": "/api/loans/1/due",
+   "route": "Invoke-ApiLoanSetDue",
+   "source": "/api/loans/…/due"
+  },
+  {
+   "method": "GET",
+   "path": "/api/users",
+   "route": "Invoke-ApiUsers",
+   "source": "/api/users"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/users/INV-0000001",
+   "route": "Invoke-ApiUserDelete",
+   "source": "/api/users/…"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reports/overview",
+   "route": "Invoke-ApiReportOverview",
+   "source": "/api/reports/overview"
+  },
+  {
+   "method": "GET",
+   "path": "/api/tenants/0123456789abcdef0123456789abcdef/logo",
+   "route": "Invoke-ApiTenantLogo",
+   "source": "/api/tenants/…/logo"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta/image-candidates/0123456789abcdef0123456789abcdef/thumb",
+   "route": "Invoke-ApiImageCandidateThumb",
+   "source": "/api/meta/image-candidates/…/thumb"
+  },
+  {
+   "method": "GET",
+   "path": "/api/items/export",
+   "route": "Invoke-ApiItemsExport",
+   "source": "/api/items/export"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/backup/files/bibliothek-20261201-020000/download",
+   "route": "Invoke-ApiBackupFileDownload",
+   "source": "/api/admin/backup/files/…/download"
+  },
+  {
+   "method": "GET",
+   "path": "/api/backup/school/revisions/bibliothek-schule-a-20261201-020000/download",
+   "route": "Invoke-ApiSchoolRevisionDownload",
+   "source": "/api/backup/school/revisions/…/download"
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/directory",
+   "route": "Invoke-ApiDirectoryBrowse",
+   "source": "/api/admin/directory"
+  },
+  {
+   "method": "GET",
+   "path": "/api/perms/directory",
+   "route": "Invoke-ApiDirectoryBrowse",
+   "source": "/api/perms/directory"
+  },
+  {
+   "method": "GET",
+   "path": "/api/reports/export",
+   "route": "Invoke-ApiReportExport",
+   "source": "/api/reports/export"
+  }
+ ],
+ "messages": [
+  {
+   "status": 409,
+   "parts": [
+    "Es ist kein Active Directory eingerichtet. Schulträger-Administratoren legen Sie dann als lokales Konto unter „Benutzerkonten“ an (Rolle „Schulträger-Administration“)."
+   ],
+   "code": "no_ad"
+  },
+  {
+   "status": 503,
+   "parts": [
+    "Das Active Directory ist derzeit nicht erreichbar oder lehnt die Abfrage ab. Bitte später erneut versuchen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie, ob nach Konten oder nach Gruppen gesucht wird."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Suchbegriff ist zu lang."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Als Administrator sind nur ein einzelnes AD-Konto oder eine AD-Sicherheitsgruppe möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie einen gültigen Anmeldenamen an."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Konto ist bereits in der Konfiguration als Administrator eingetragen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das ist ein lokales Konto. Seine Rolle ändern Sie unter „Benutzerkonten“."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Ein Konto mit diesem Anmeldenamen gibt es im Verzeichnis nicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Konto ist im Active Directory deaktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie die Gruppe über die Suche aus (Distinguished Name erwartet)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Diese Gruppe ist bereits in der Konfiguration (Auth.Ad.AdminGroupDn) als Administratorengruppe eingetragen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Diese Gruppe gibt es im Verzeichnis nicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das ist keine Sicherheitsgruppe (Verteilerlisten können keine Rechte vergeben)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieser Eintrag ist bereits Administrator."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Der Eintrag existiert nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Damit hätten Sie selbst keine Schulträger-Administration mehr. Entfernen Sie stattdessen einen anderen Eintrag, oder lassen Sie das eine andere Administratorin bzw. einen anderen Administrator tun."
+   ],
+   "code": "self-lockout"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Server fehlt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Altersstufen müssen als Liste angegeben werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Kürzel darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten (2–39 Zeichen)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Name ist zu kurz."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie die AD-OU der Schule an (Zuordnung der Benutzer zum Mandanten)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Farbe der Schule muss im Format #rrggbb angegeben werden (z. B. #1f6fd1)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Leihfristen je Grundart müssen als Zuordnung Grundart → Tage angegeben werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Mandant nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Ein AD-Abgleich läuft bereits."
+   ],
+   "code": ""
+  },
+  {
+   "status": 422,
+   "parts": [
+    "Das Logo darf höchstens 2000 × 2000 Pixel groß sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Kein Logo hinterlegt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Kein Logo hinterlegt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Kein Logo hinterlegt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es sind keine Inhalte für die Sicherung ausgewählt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "pg_dump wurde nicht gefunden. Bitte den PostgreSQL-Client installieren (Ubuntu: postgresql-client) oder Backup.PgDumpPath in der Konfiguration setzen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits eine Sicherung oder Wiederherstellung."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Während einer Sicherung kann nichts gelöscht werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Sicherung nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Sicherung nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Während einer Sicherung bitte später prüfen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie oben zuerst eine Schule aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits eine Sicherung oder Wiederherstellung. Bitte kurz warten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Während eines Auftrags dieser Schule kann nichts gelöscht werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits eine Sicherung oder Wiederherstellung. Bitte kurz warten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Bitte zuerst die Vorschau (Trockenlauf) dieser Revision ansehen; sie ist 30 Minuten gültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits eine Sicherung oder Wiederherstellung. Bitte kurz warten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Datum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Ende muss nach dem Beginn liegen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Datum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Ende liegt vor dem Beginn."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es können höchstens 62 Tage auf einmal angezeigt werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Set nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Set."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens ein Medium oder Set aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens ein Medium oder Set aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es können höchstens 60 einzelne Medien auf einmal gebucht werden. Ganze Sets buchen Sie als Set."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Dieser Zeitraum liegt bereits in der Vergangenheit."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es ist nichts zu buchen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Sie haben bereits sehr viele kommende Buchungen. Bitte stornieren Sie nicht mehr benötigte Buchungen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Buchung nicht gefunden (oder bereits vorbei)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Filter."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens ein Medium aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Liste von Inventarnummern."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer in der Liste."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens ein Medium aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Gruppe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Gruppe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Gruppe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Gruppe."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die gewählte Gruppe existiert nicht (oder gehört zu einer anderen Schule)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Diese Kategorie gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Kategorie nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Eine Kategorie mit diesem Namen gibt es schon. Weisen Sie die Medien stattdessen dieser Kategorie zu."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Kategorie nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte „ausleihbar“ und/oder „reservierbar“ angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Eine Gruppe mit diesem Namen gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Eine Gruppe mit diesem Namen gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens ein Medium der Gruppe aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie einen Entleiher aus oder geben Sie eine Bezeichnung (z. B. Klasse 7a) ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Fälligkeitsdatum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Gruppe enthält keine Medien."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Kein Medium der Gruppe ist zurzeit ausleihbar."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Der Entleiher wurde nicht gefunden oder ist deaktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Entleiher gehört zu einer anderen Schule als die Gruppe."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Fälligkeitsdatum muss zwischen heute und einem Jahr in der Zukunft liegen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Sammel-Ausleihe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Ausleihe aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Ausleihe in der Liste."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Ausleihe aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es können höchstens 200 Ausleihen auf einmal verlängert werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Katalogdaten-Abfrage ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Katalogdaten gibt es nur für Bücher, Zeitschriften und CDs."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Suchart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie mindestens zwei Zeichen ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Zwischenspeicher ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Es ist keine Katalogquelle eingerichtet."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Die Katalogquelle ist nicht vorhanden oder deaktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Cover-Suche ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Cover werden nur für Bücher, Zeitschriften und CDs automatisch gesucht. Für andere Medien bitte ein Bild hochladen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Für die Cover-Suche werden ISBN oder EAN (oder Titel mit Textsuche) benötigt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Bild nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Bild nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es wurde kein Bild übermittelt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Bild ist nicht lesbar."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Bild nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Cover-Suche ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits ein Cover-Lauf."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Änderungsvorschlag nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieser Vorschlag wurde bereits bearbeitet oder zurückgezogen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Vorschläge aus dem Metadaten-Abgleich bestätigt jede beteiligte Schule einzeln."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Änderungen der eigenen Schule bestätigt eine andere Schule."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Nur Bibliotheksadmins einer Schule, die dieses Medium ebenfalls besitzt, dürfen diese Änderung entscheiden."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Katalogsatz gehört inzwischen nur noch einer Schule; der Vorschlag ist hinfällig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Mit den geänderten Kennungen gibt es bereits einen anderen Katalogsatz. Bitte lehnen Sie den Vorschlag ab; das Exemplar kann dem vorhandenen Satz zugeordnet werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung: Ablehnen dürfen die Bibliotheksadmins einer beteiligten Schule, die noch nicht entschieden hat."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Diesen Vorschlag dürfen nur die Person, die ihn gemacht hat, oder die Bibliotheksadmins ihrer Schule zurückziehen."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Katalogsatz gehört inzwischen nur noch einer Schule; der Vorschlag ist hinfällig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Die Bestätigung für eine Schule geben deren Bibliotheksadmins ab (Library.Metadata.Sync.AdminVotesForSchools ist ausgeschaltet)."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung: Bestätigen dürfen die Bibliotheksadmins einer beteiligten Schule, die noch nicht bestätigt hat."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Diese Schule hat schon bestätigt oder hat keine Exemplare dieses Titels."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie die Schule, für die Sie bestätigen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie oben zuerst einen Mandanten (Schule) aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dieses Medium gehört zu einer anderen Schule (Mandant)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie Benutzername und Passwort ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Passwort ist zu lang."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Anmeldung fehlgeschlagen. Bitte Benutzername und Passwort prüfen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 429,
+   "parts": [
+    "Zu viele Fehlversuche. Bitte warten Sie 15 Minuten und versuchen Sie es dann erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 503,
+   "parts": [
+    "Der Anmeldeserver (Active Directory) ist derzeit nicht erreichbar (keiner der eingetragenen Domänencontroller antwortet). Bitte später erneut versuchen. (Für die Schulträger-Administration kann die Serveradministration einen zeitlich begrenzten Notfallzugang einschalten.)"
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Anmeldung fehlgeschlagen. Bitte Benutzername und Passwort prüfen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Mandant nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Die Selbstverlängerung ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Ausleihe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Geräte (Tablets, Arbeitsmittel und andere Grundarten) können nicht selbst verlängert werden. Bitte wenden Sie sich an die Bibliothek."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium ist überfällig und kann nicht mehr verlängert werden. Bitte geben Sie es zurück."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die maximale Anzahl an Verlängerungen ist erreicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium ist für jemand anderen vorgemerkt und kann nicht verlängert werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Medium ist nicht ausleihbar und kann deshalb nicht vorgemerkt werden."
+   ],
+   "code": "notloanable"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Sie haben dieses Medium bereits ausgeliehen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Sie haben dieses Medium bereits vorgemerkt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Vormerkung nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Status."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Bild."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das gewählte Bild existiert nicht mehr. Bitte laden Sie es erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Eine feste Inventarnummer ist nur bei Anzahl 1 möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer (erlaubt: A–Z, 0–9, Punkt, Minus; höchstens 40 Zeichen)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium ist noch ausgeliehen. Bitte zuerst zurücknehmen, bevor der Status geändert wird."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Angabe zum Geltungsbereich der Katalogdaten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": "notfound"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium hat eine Ausleihhistorie und kann nicht gelöscht werden. Setzen Sie stattdessen den Status \"ausgesondert\"."
+   ],
+   "code": "hasloans"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium gehört bereits zu diesem Mandanten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Ziel-Mandant nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Medium ist ausgeliehen und kann erst nach der Rückgabe umgesetzt werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Zu dieser Inventarnummer gibt es kein Medium."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie einen Entleiher aus oder geben Sie eine Bezeichnung (z. B. Klasse 7a) ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Fälligkeitsdatum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Zu dieser Inventarnummer gibt es kein Medium."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Medium ist nicht ausleihbar. Die Freigabe „ausleihbar“ wird im Medium gesetzt (Bestand → Bearbeiten)."
+   ],
+   "code": "notloanable"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Der Entleiher wurde nicht gefunden oder ist deaktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Entleiher gehört zu einer anderen Schule als das Medium."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Fälligkeitsdatum muss zwischen heute und einem Jahr in der Zukunft liegen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Zu dieser Inventarnummer gibt es kein Medium."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Medium ist nicht ausgeliehen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Inventarnummer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Offene Ausleihe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte ein gültiges Datum angeben (JJJJ-MM-TT)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Fälligkeitsdatum darf nicht in der Vergangenheit liegen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Fälligkeitsdatum darf höchstens ein Jahr in der Zukunft liegen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Offene Ausleihe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die CSV-Datei ist leer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die CSV-Datei enthält keine Datenzeilen (erste Zeile = Spaltenüberschriften)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Intervall muss „alle n Stunden“, „täglich“ oder „wöchentlich“ sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Uhrzeit muss im Format HH:MM angegeben werden (z. B. 02:00)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie die Inhalte der Sicherung aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens einen Inhalt für die Sicherung aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ausleihen, Titelbilder, Protokoll und Mail-Warteschlange lassen sich nur zusammen mit „Stammdaten und Bestand“ sichern (sie verweisen darauf)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Liste der Schadenarten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Schadenart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Grundart, für die der Schaden gilt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Eine gewählte Schadenart gibt es nicht (mehr). Bitte laden Sie die Seite neu."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Diese Schadenart gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schadenart nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Diese Schadenart gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schadenart nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Diese Schadenart gehört zu einer anderen Schule."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Medium nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Vorhandene Geräte: „skip“ oder „update“."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Unbekannte Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Excel-Import ist für Grundarten für Geräte gedacht (z. B. Tablet). Bücher, Zeitschriften und CDs übernehmen die Schulen über den CSV-Import im Bestand."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es wurden keine Zeilen übergeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Liste enthält keine Zeilen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die gewählte Schule gibt es nicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es ist kein Active Directory eingerichtet (Einstellungen → Active Directory). Ohne AD gibt es kein Verzeichnis zum Durchsuchen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Verzeichnis ist nicht konfiguriert (Auth.Ad.BaseDn)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieser Eintrag existiert im Verzeichnis nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Pfad (Distinguished Name) ist ungültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Pfad (Distinguished Name) ist ungültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 503,
+   "parts": [
+    "Das Active Directory ist derzeit nicht erreichbar oder lehnt die Abfrage ab. Bitte später erneut versuchen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte angeben, was ausgewählt werden soll (ou, group oder user)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Pfad ist ungültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Suchbegriff ist zu lang."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Für diese Schule ist noch keine AD-OU eingetragen, deshalb gibt es hier nichts zum Durchsuchen. Tragen Sie den Pfad von Hand ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dieser Bereich des Verzeichnisses ist nicht freigegeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Netze der Schule müssen als Liste angegeben werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Eintrag in den Netzen der Schule."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ein Netz darf höchstens 50 Zeichen lang sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte „enabled“ (an/aus) angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 415,
+   "parts": [
+    "Content-Type application/json erforderlich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 413,
+   "parts": [
+    "Die Anfrage ist zu groß."
+   ],
+   "code": ""
+  },
+  {
+   "status": 413,
+   "parts": [
+    "Die Anfrage ist zu groß."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges JSON."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ein JSON-Objekt wird erwartet."
+   ],
+   "code": ""
+  },
+  {
+   "status": 405,
+   "parts": [
+    "Methode nicht erlaubt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Bitte melden Sie sich an."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Ungültiges Sicherheitstoken. Bitte laden Sie die Seite neu."
+   ],
+   "code": "csrf"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieser Bildvorschlag ist abgelaufen. Bitte suchen Sie erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieser Bildvorschlag ist abgelaufen. Bitte suchen Sie erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Bildauswahl ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Für die Bildsuche werden Titel, ISBN oder EAN (oder ein Suchbegriff) benötigt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Vorschaubild nicht verfügbar."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Bildauswahl ist nicht aktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Bildvorschlag."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Nummernkreis."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Der Nummernkreis existiert nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte übermitteln Sie die Muster je Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Muster."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie eine Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie eine gültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Muster darf nicht leer sein (z. B. NB{YY}-{NNNN})."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es sind höchstens 200 weitere Nummernkreise möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Nummernkreis nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Nummernkreis nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Für diese Bezeichnung konnte kein eindeutiger Schlüssel gebildet werden. Bitte wählen Sie eine andere Bezeichnung."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte eine Bezeichnung angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Schadenarten-Vorlage muss „Tablet“, „Arbeitsmittel“ oder leer sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Grundart nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Für Grundarten für Geräte gibt es keinen Metadaten-Abgleich (keine Katalogquellen)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte eine Bezeichnung angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Grundart nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Layout fehlt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Elemente des Layouts sind ungültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte einen Namen angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Layout nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Layout nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Layout nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Standard-Layout lässt sich nicht löschen. Bestimmen Sie zuerst ein anderes Layout als Standard."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Kennwort ist zu lang (höchstens 256 Zeichen)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Kennwort darf den Anmeldenamen nicht enthalten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Kennwort darf nicht mit Leerzeichen beginnen oder enden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Ihr Konto wurde gesperrt oder gelöscht."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Bitte ändern Sie zuerst Ihr Kennwort."
+   ],
+   "code": "local_password"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Ihr Kennwort verwalten Sie im Active Directory (bzw. beim Einrichtungskonto über dessen eigenen Dialog)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das neue Kennwort muss sich vom bisherigen unterscheiden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 429,
+   "parts": [
+    "Zu viele Fehlversuche. Bitte warten Sie 15 Minuten und versuchen Sie es dann erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Ihr Konto wurde gesperrt oder gelöscht."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das bisherige Kennwort stimmt nicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Schule."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie eine Rolle (Schülerin/Schüler, Lehrkraft oder Schulträger-Administration)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie die Schule des Kontos."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Diese Schule gibt es nicht oder sie ist nicht aktiv."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das ist keine gültige Mail-Adresse."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Anmeldename muss 2 bis 64 Zeichen lang sein und darf nur Kleinbuchstaben a–z, Ziffern, Punkt, Binde- und Unterstrich enthalten (erstes Zeichen Buchstabe oder Ziffer)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Anzeigename ist zu kurz."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieses lokale Konto gibt es nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Anzeigename ist zu kurz."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Ihr eigenes Konto können Sie nicht sperren und seine Rolle nicht ändern. Das muss eine andere Person der Schulträger-Administration tun."
+   ],
+   "code": "self-lockout"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das ist das letzte aktive Konto der Schulträger-Administration (kein Active Directory eingerichtet). Legen Sie zuerst ein weiteres an."
+   ],
+   "code": "self-lockout"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es wurde nichts geändert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Ihr eigenes Kennwort ändern Sie über „Kennwort ändern“ oben bei Ihrem Namen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieses lokale Konto gibt es nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Ihr eigenes Konto können Sie nicht löschen."
+   ],
+   "code": "self-lockout"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Dieses lokale Konto gibt es nicht (mehr)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das ist das letzte aktive Konto der Schulträger-Administration (kein Active Directory eingerichtet). Legen Sie zuerst ein weiteres an."
+   ],
+   "code": "self-lockout"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Empfängerliste."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es sind höchstens 30 weitere Empfänger je Ereignis möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Empfänger."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Benutzergruppe."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Die Benutzergruppe gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Empfängertyp."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Unbekanntes Ereignis."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens einen Empfänger für dieses Ereignis."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie, wer die Mail bekommt: die betroffene Person und/oder weitere Empfänger."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Die Mail wurde nicht gefunden oder hat einen anderen Status."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Mail-Versand ist nicht eingerichtet (Mail.Mode in der Konfiguration ist \"Off\")."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie eine Adresse für die Testmail an (zu Ihrem Konto ist keine Adresse hinterlegt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Mail-Adresse."
+   ],
+   "code": ""
+  },
+  {
+   "status": 429,
+   "parts": [
+    "Zu viele Testmails. Bitte warten Sie einige Minuten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 429,
+   "parts": [
+    "Der Auskunftsdienst ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute erneut."
+   ],
+   "code": ""
+  },
+  {
+   "status": 429,
+   "parts": [
+    "Zu viele Katalog-/Cover-Abfragen in kurzer Zeit. Bitte warten Sie einige Minuten."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie einen Suchbegriff ein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Bild ist leer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Nur JPEG-, PNG-, GIF- und WebP-Bilder werden unterstützt."
+   ],
+   "code": ""
+  },
+  {
+   "status": 422,
+   "parts": [
+    "Das Bild ist zu klein (vermutlich ein Platzhalter)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 422,
+   "parts": [
+    "Die Bildabmessungen sind zu groß."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie an, was geleert werden soll (expired, unused)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte einen Katalogsatz angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte ein Bild angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Katalogsatz nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Nur die Titelbilder gemeinsamer Katalogsätze lassen sich hier ändern."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Für diese Grundart gibt es keine gemeinsamen Katalogsätze."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Dieses Bild ist bereits das Titelbild."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Zu diesem Titel liegt bereits ein offener Vorschlag aus dem Metadaten-Manager vor. Bitte entscheiden Sie zuerst darüber (Seite „Änderungsvorschläge“)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dieser Titel gehört nicht zu den Medien Ihrer Schule."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Katalogsatz nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Nur gemeinsame Katalogsätze lassen sich abgleichen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Für diese Grundart ist der Metadaten-Abgleich nicht eingeschaltet (Seite Grundarten)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Grundart."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Katalogabfrage ist ausgeschaltet (Library.Metadata.Enabled)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Es läuft bereits ein Abgleich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte einen Katalogsatz angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Katalogabfrage ist ausgeschaltet (Library.Metadata.Enabled)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte einen Katalogsatz angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Zu diesem Titel gibt es kein Ergebnis mit Unterschieden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte einen Katalogsatz angeben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Felder des Vorschlags sind ungültig."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Angabe aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Zu diesem Titel gibt es kein Abgleichsergebnis mit Unterschieden. Bitte laden Sie die Seite neu."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Zu diesem Titel liegt bereits ein offener Vorschlag aus dem Abgleich vor."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Abgleichsergebnis hat sich geändert. Bitte laden Sie die Seite neu."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Dafür fehlt Ihnen die Berechtigung."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie oben zuerst eine Schule aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Berechtigten-Typ."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie an, wer das Recht bekommen soll."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Diese Person gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Benutzergruppe."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Die Benutzergruppe gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "AD-Gruppen gibt es nur mit eingerichtetem Active Directory."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie den Distinguished Name der AD-Gruppe an (z. B. CN=Medienbeauftragte,OU=Gruppen,DC=schule,DC=example)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Distinguished Name ist zu lang."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte übergeben Sie die Liste der Rechte."
+   ],
+   "code": ""
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Bibliotheksadmins legt nur die Schulträger-Administration fest."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bibliotheksadmin kann nur eine einzelne Person oder eine AD-Gruppe sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie eine Person an."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Diese Person gehört nicht zu dieser Schule."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Benutzergruppe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Benutzergruppe nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Eine Benutzergruppe mit diesem Namen gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Eine Benutzergruppe mit diesem Namen gibt es schon."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Person aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiger Anmeldename in der Liste."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie mindestens eine Person aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Mindestens eine Person gehört nicht zu dieser Schule oder ist deaktiviert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Die Katalogdaten dieses Mediums wurden inzwischen geändert. Bitte laden Sie die Seite neu und wiederholen Sie die Änderung."
+   ],
+   "code": "meta_changed"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Titel darf nicht leer sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das vorgeschlagene Bild existiert nicht mehr."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Enddatum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültiges Anfangsdatum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Anfangsdatum liegt nach dem Enddatum."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Der Zeitraum darf höchstens fünf Jahre umfassen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Schule nicht gefunden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Unbekannte Auswertung."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Der Notfallzugang ist beendet oder abgelaufen. Bitte melden Sie sich mit Ihrem Konto an."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Der Notfallzugang ist bereits beendet."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Angaben zu einer Quelle."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Angaben zu den Katalogquellen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es sind höchstens 30 Katalogquellen möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Angaben zu den Abrufpausen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es sind höchstens 100 Dienste mit Abrufpause möglich."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ungültige Angaben."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Diese Einstellung steht nur in der Umgebungsdatei."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es wurde nichts geändert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Ohne Active Directory könnte sich niemand mehr als Schulträger-Administration anmelden. Legen Sie zuerst unter „Benutzerkonten“ ein lokales Konto mit der Rolle „Schulträger-Administration“ an."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Das temporäre Einrichtungskonto ist abgeschlossen oder abgelaufen. Bitte mit einem Administratorkonto anmelden."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Bitte ändern Sie zuerst das Einmalkennwort des Einrichtungskontos."
+   ],
+   "code": "setup_password"
+  },
+  {
+   "status": 403,
+   "parts": [
+    "Nur für das temporäre Einrichtungskonto."
+   ],
+   "code": "forbidden"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das neue Kennwort ist zu lang."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das neue Kennwort muss sich vom bisherigen unterscheiden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 401,
+   "parts": [
+    "Das Einrichtungskonto ist abgeschlossen oder abgelaufen."
+   ],
+   "code": "auth"
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das bisherige Kennwort stimmt nicht."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Einrichtungskonto ist bereits abgeschlossen."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das Intervall muss „alle n Stunden“, „täglich“ oder „wöchentlich“ sein."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die Uhrzeit muss im Format HH:MM angegeben werden (z. B. 03:00)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte wählen Sie die Inhalte der Sicherung aus."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das Konto hat noch Medien ausgeliehen und kann nicht gelöscht werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Das Konto gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Das Konto gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Es wurde nichts geändert."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Das ist keine gültige Mail-Adresse."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das eigene Konto kann nicht gelöscht werden."
+   ],
+   "code": ""
+  },
+  {
+   "status": 404,
+   "parts": [
+    "Das Konto gehört nicht zu dieser Schule (oder ist unbekannt)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Das ist ein lokales Konto. Lokale Konten verwaltet die Schulträger-Administration unter „Benutzerkonten“."
+   ],
+   "code": ""
+  },
+  {
+   "status": 409,
+   "parts": [
+    "Aktive Konten werden nicht von Hand gelöscht. Gelöscht werden nur Konten, die im Active Directory nicht mehr vorkommen oder deaktiviert sind."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die CSV-Datei ist leer."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Die CSV-Datei enthält keine Datenzeilen (erste Zeile = Spaltenüberschriften)."
+   ],
+   "code": ""
+  },
+  {
+   "status": 400,
+   "parts": [
+    "Bitte geben Sie einen Suchbegriff ein."
+   ],
+   "code": ""
+  }
+ ],
+ "intentionalChanges": [
+  {
+   "area": "text",
+   "what": "Anmeldung mit abgelaufenem Einrichtungskonto (Access.Denied)",
+   "old": "Ein neues Einmalkennwort vergibt die Serveradministration mit „Start-Bibliothek.ps1 -RenewSetupAccount“ (siehe README).",
+   "new": "Ein neues Einmalkennwort vergibt die Serveradministration mit „sudo sam-admin --renew-setup-account“ (Windows: „Run-Bibliothek.ps1 -RenewSetupAccount“, siehe README).",
+   "api": true
+  },
+  {
+   "area": "settings-help",
+   "what": "Hilfetext Server.Prefix (sam bindet die Ports selbst, keine URL-Reservierung mehr)",
+   "old": "Eine Adresse je Zeile, z. B. http://127.0.0.1:8080/ (TLS übernimmt nginx). Unter Windows muss für jede Adresse eine URL-Reservierung bestehen.",
+   "new": "Eine Adresse je Zeile, z. B. http://127.0.0.1:8080/ (TLS übernimmt nginx).",
+   "api": true
+  },
+  {
+   "area": "messages",
+   "what": "409 bei unlesbaren gespeicherten Einstellungen",
+   "old": "). Bitte die betroffenen Zeilen in der Tabelle app_settings entfernen (psql: DELETE FROM app_settings WHERE key = ...) oder den Server einmal mit -IgnoreDbSettings starten.",
+   "new": "). Bitte die betroffenen Zeilen in der Tabelle app_settings entfernen (psql: DELETE FROM app_settings WHERE key = ...) oder den Server einmal mit sam --ignore-db-settings starten.",
+   "api": true
+  },
+  {
+   "area": "text",
+   "what": "Grund beim Beenden des Notfallzugangs auf dem Server (endedReason in /api/rescue, Protokoll)",
+   "old": "Auf dem Server beendet (-RescueEnd)",
+   "new": "Auf dem Server beendet (--rescue-end)",
+   "api": true
+  },
+  {
+   "area": "cli",
+   "what": "Kommandozeile: ungültige Dauer des Notfallzugangs",
+   "old": "-RescueMinutes muss zwischen ",
+   "new": "--rescue-minutes muss zwischen ",
+   "api": false
+  },
+  {
+   "area": "cli",
+   "what": "Kommandozeile: zu langer Grund des Notfallzugangs",
+   "old": "-RescueReason ist zu lang (höchstens 500 Zeichen).",
+   "new": "--rescue-reason ist zu lang (höchstens 500 Zeichen).",
+   "api": false
+  }
+ ]
+}
